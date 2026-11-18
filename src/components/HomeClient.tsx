@@ -1,8 +1,7 @@
 'use client';
 
-import React, { useEffect, useRef } from 'react';
+import React from 'react';
 import Link from 'next/link';
-import Script from 'next/script';
 import InstagramEmbed from '@/components/InstagramEmbed';
 import { useTranslation } from '@/context/LanguageContext';
 import { useData } from '@/context/DataContext';
@@ -81,55 +80,6 @@ export default function HomeClient() {
     { id: '3', platform: 'twitter', url: 'https://twitter.com/npc_rwanda', icon: 'fa-twitter', active: true, order: 3 },
     { id: '4', platform: 'facebook', url: 'https://facebook.com/npcrwanda', icon: 'fa-facebook-f', active: true, order: 4 },
   ];
-
-  const xFeedRef = useRef<HTMLDivElement>(null);
-
-  // Accept either a username (@npc_rwanda) or a full X/Twitter profile URL from the admin.
-  const formatXProfileUrl = (value: string): string => {
-    const input = (value || '').trim();
-    const fallback = 'https://twitter.com/npc_rwanda';
-    if (!input) return fallback;
-
-    const withoutAt = input.replace(/^@/, '');
-    try {
-      const candidate = /^https?:\/\//i.test(withoutAt) ? withoutAt : `https://twitter.com/${withoutAt}`;
-      const parsed = new URL(candidate);
-      const host = parsed.hostname.toLowerCase().replace(/^www\./, '');
-      if (!['x.com', 'twitter.com', 'mobile.twitter.com'].includes(host)) return fallback;
-      const username = parsed.pathname.split('/').filter(Boolean)[0];
-      if (!username || ['home', 'explore', 'search', 'i', 'intent'].includes(username.toLowerCase())) return fallback;
-      return `https://twitter.com/${username}`;
-    } catch {
-      return fallback;
-    }
-  };
-
-  const xProfileUrl = formatXProfileUrl(
-    getSiteText(
-      'media.twitterEmbedUrl',
-      configuredSocials.find(s => s.platform === 'twitter' || s.platform === 'x')?.url || '@npc_rwanda'
-    )
-  );
-  const xEmbedUrl = xProfileUrl;
-
-  useEffect(() => {
-    type TwttrWidgets = {
-      createTimeline: (
-        source: { sourceType: string; screenName: string },
-        container: HTMLElement,
-        options: Record<string, unknown>
-      ) => Promise<HTMLElement>;
-    };
-    const xWin = window as Window & { twttr?: { widgets?: TwttrWidgets } };
-    if (!xWin.twttr?.widgets?.createTimeline || !xFeedRef.current) return;
-    const screenName = xProfileUrl.split('/').filter(Boolean).pop() || 'npc_rwanda';
-    xFeedRef.current.innerHTML = '';
-    xWin.twttr.widgets.createTimeline(
-      { sourceType: 'profile', screenName },
-      xFeedRef.current,
-      { height: 520, theme: 'light', chrome: 'noheader nofooter noborders transparent', dnt: true }
-    );
-  }, [xProfileUrl]);
 
   // Public impact counters are derived from current managed records, never manually entered or seeded figures.
   const activeDistricts = new Set(
@@ -923,8 +873,8 @@ export default function HomeClient() {
                 const videoTitle = getSiteText('media.videoTitle', 'Rwanda Paralympic Highlights & Athlete Journeys');
                 const videoDesc = getSiteText('media.videoDesc', 'Watch tournament highlights, athlete training diaries, and institutional coverage across all Rwanda para-sport disciplines.');
                 return (
-                  <div className="col-lg-7">
-                    <div className="pro-ngo-video-card">
+                  <div className="col-lg-6 d-flex flex-column">
+                    <div className="pro-ngo-video-card h-100 d-flex flex-column">
                       {embedSrc ? (
                         <div className="pro-ngo-video-card__embed-wrap">
                           <iframe
@@ -951,7 +901,7 @@ export default function HomeClient() {
                           </span>
                         </a>
                       )}
-                      <div className="pro-ngo-video-card__body">
+                      <div className="pro-ngo-video-card__body flex-grow-1">
                         <div className="d-flex align-items-center justify-content-between mb-2">
                           <span className="badge bg-danger text-white px-2 py-1">
                             <i className="fab fa-youtube me-1" aria-hidden="true" /> YouTube
@@ -967,79 +917,53 @@ export default function HomeClient() {
                           </a>
                         </div>
                         <h3 className="pro-ngo-video-card__title">{videoTitle}</h3>
-                        <p className="pro-ngo-video-card__desc">{videoDesc}</p>
+                        <p className="pro-ngo-video-card__desc mb-0">{videoDesc}</p>
                       </div>
-                    </div>
 
-                    {/* Latest posts from the official X (Twitter) account */}
-                    <div className="pro-ngo-social-card mt-4" style={{ overflow: 'hidden' }}>
-                      <div className="pro-ngo-video-card__body">
-                        <div className="d-flex align-items-center justify-content-between mb-2">
-                          <span className="badge text-white px-2 py-1" style={{ background: '#111' }}>
-                            <i className="fab fa-x-twitter me-1" aria-hidden="true" /> X / Twitter
-                          </span>
-                          <a
-                            href={xProfileUrl}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="btn btn-sm btn-outline-dark fw-bold rounded-pill"
-                          >
-                            <span>View Profile on X</span>
-                            <i className="fas fa-arrow-up-right-from-square ms-1" aria-hidden="true" />
-                          </a>
+                      {/* YouTube Social Media Channels Footer */}
+                      <div className="pro-ngo-social-channels p-3 bg-light border-top mt-auto">
+                        <h4 className="fw-bold text-dark mb-2" style={{ fontSize: '0.88rem' }}>
+                          <i className="fas fa-share-nodes text-primary me-2" aria-hidden="true" />
+                          {t('phrase.Connect Across Channels')}
+                        </h4>
+                        <div className="d-flex flex-wrap gap-2">
+                          {configuredSocials.map(soc => (
+                            <a
+                              key={soc.id || soc.platform}
+                              href={soc.url}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="pro-ngo-channel-item"
+                            >
+                              <i className={`fab ${soc.icon || (soc.platform === 'youtube' ? 'fa-youtube' : soc.platform === 'instagram' ? 'fa-instagram' : soc.platform === 'twitter' ? 'fa-twitter' : 'fa-facebook-f')}`} aria-hidden="true" />
+                              <span className="text-capitalize">{soc.platform}</span>
+                            </a>
+                          ))}
                         </div>
-                        <h3 className="pro-ngo-video-card__title mb-2">Latest Updates on X</h3>
-                        {/* Empty container â€” twttr.widgets.createTimeline() injects the iframe here */}
-                        <div
-                          ref={xFeedRef}
-                          style={{ minHeight: '400px', maxHeight: '540px', overflowY: 'auto', borderRadius: '8px' }}
-                        />
                       </div>
-                      <Script
-                        id="twitter-widgets-js"
-                        src="https://platform.x.com/widgets.js"
-                        strategy="lazyOnload"
-                        onLoad={() => {
-                          type TwttrWidgets = {
-                            createTimeline: (
-                              source: { sourceType: string; screenName: string },
-                              container: HTMLElement,
-                              options: Record<string, unknown>
-                            ) => Promise<HTMLElement>;
-                          };
-                          const xWin = window as Window & { twttr?: { widgets?: TwttrWidgets } };
-                          if (!xWin.twttr?.widgets?.createTimeline || !xFeedRef.current) return;
-                          const screenName = xProfileUrl.split('/').filter(Boolean).pop() || 'npc_rwanda';
-                          xFeedRef.current.innerHTML = '';
-                          xWin.twttr.widgets.createTimeline(
-                            { sourceType: 'profile', screenName },
-                            xFeedRef.current,
-                            { height: 520, theme: 'light', chrome: 'noheader nofooter noborders transparent', dnt: true }
-                          );
-                        }}
-                      />
                     </div>
                   </div>
                 );
               })()}
-              {/* Instagram & Official Social Networks */}
-              <div className="col-lg-5 d-flex flex-column gap-3">
-                
-                {/* Instagram Spotlight Card */}
-                {(() => {
-                  const instaTitle = getSiteText('media.instagramTitle', 'Instagram @npc.rwanda');
-                  const instaSubtitle = getSiteText('media.instagramSubtitle', 'Official Photo & Reel Updates');
-                  const instaDesc = getSiteText('media.instagramDesc', "Follow Rwanda's para-athletes in training, continental qualification rounds, and community events across the nation.");
-                  const instaUrl = configuredSocials.find(s => s.platform === 'instagram')?.url || 'https://www.instagram.com/npc.rwanda/';
-                  const instaPostUrl = getSiteText('media.instagramPostUrl', '');
-                  const hasPost = Boolean(instaPostUrl && instaPostUrl.includes('instagram.com'));
-                  return (
-                    <div className="pro-ngo-social-card" style={{ padding: hasPost ? '0' : undefined, overflow: 'hidden' }}>
+
+              {/* Instagram Spotlight Card */}
+              {(() => {
+                const instaTitle = getSiteText('media.instagramTitle', 'Instagram @npc.rwanda');
+                const instaSubtitle = getSiteText('media.instagramSubtitle', 'Official Photo & Reel Updates');
+                const instaDesc = getSiteText('media.instagramDesc', "Follow Rwanda's para-athletes in training, continental qualification rounds, and community events across the nation.");
+                const instaUrl = configuredSocials.find(s => s.platform === 'instagram')?.url || 'https://www.instagram.com/npc.rwanda/';
+                const instaPostUrl = getSiteText('media.instagramPostUrl', '');
+                const hasPost = Boolean(instaPostUrl && instaPostUrl.includes('instagram.com'));
+                return (
+                  <div className="col-lg-6 d-flex flex-column">
+                    <div className="pro-ngo-social-card h-100 d-flex flex-column" style={{ padding: hasPost ? '0' : undefined, overflow: 'hidden' }}>
                       {hasPost ? (
                         <>
-                          {/* Real Instagram post embed ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â same pattern as YouTube iframe */}
-                          <InstagramEmbed postUrl={instaPostUrl} />
-                          <div className="pro-ngo-video-card__body" style={{ padding: '12px 16px' }}>
+                          {/* Real Instagram post embed */}
+                          <div className="flex-grow-1 d-flex flex-column justify-content-center" style={{ overflow: 'hidden' }}>
+                            <InstagramEmbed postUrl={instaPostUrl} />
+                          </div>
+                          <div className="pro-ngo-video-card__body mt-auto" style={{ padding: '16px 20px', borderTop: '1px solid #E2E8F0' }}>
                             <div className="d-flex align-items-center justify-content-between mb-1">
                               <span className="badge text-white px-2 py-1"
                                 style={{ background: 'linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)' }}>
@@ -1056,34 +980,34 @@ export default function HomeClient() {
                                 <i className="fas fa-arrow-up-right-from-square ms-1" aria-hidden="true" />
                               </a>
                             </div>
-                            <h4 className="fw-bold mb-0 text-dark" style={{ fontSize: '0.95rem' }}>{instaTitle}</h4>
+                            <h4 className="fw-bold mb-0 text-dark" style={{ fontSize: '1rem' }}>{instaTitle}</h4>
                             <small className="text-muted">{instaSubtitle}</small>
                           </div>
                         </>
                       ) : (
-                        /* Fallback ÃƒÂ¢Ã¢â€šÂ¬Ã¢â‚¬Â no post URL configured: styled gradient card with link */
+                        /* Fallback — no post URL configured: styled gradient card with link */
                         <>
                           <a
                             href={instaUrl}
                             target="_blank"
                             rel="noopener noreferrer"
-                            className="d-flex flex-column align-items-center justify-content-center text-decoration-none"
+                            className="d-flex flex-column align-items-center justify-content-center text-decoration-none flex-grow-1"
                             style={{
                               background: 'linear-gradient(135deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)',
-                              minHeight: '180px',
+                              minHeight: '260px',
                               borderRadius: '12px 12px 0 0',
-                              padding: '2rem',
+                              padding: '2.5rem 2rem',
                               textAlign: 'center',
                             }}
                           >
-                            <i className="fab fa-instagram" style={{ fontSize: '3.5rem', color: '#fff', marginBottom: '0.75rem' }} aria-hidden="true" />
-                            <span className="fw-bold text-white" style={{ fontSize: '1.1rem' }}>NPC Rwanda on Instagram</span>
+                            <i className="fab fa-instagram" style={{ fontSize: '4rem', color: '#fff', marginBottom: '1rem' }} aria-hidden="true" />
+                            <span className="fw-bold text-white" style={{ fontSize: '1.25rem' }}>NPC Rwanda on Instagram</span>
                             <span className="text-white-50 small mt-1">@npc.rwanda</span>
-                            <span className="btn btn-light btn-sm mt-3 rounded-pill fw-bold px-4" style={{ color: '#dc2743' }}>
+                            <span className="btn btn-light btn-sm mt-3 rounded-pill fw-bold px-4 shadow-sm" style={{ color: '#dc2743' }}>
                               <i className="fab fa-instagram me-1" /> Follow Us
                             </span>
                           </a>
-                          <div className="pro-ngo-video-card__body">
+                          <div className="pro-ngo-video-card__body mt-auto">
                             <div className="d-flex align-items-center justify-content-between mb-2">
                               <span className="badge text-white px-2 py-1"
                                 style={{ background: 'linear-gradient(135deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888)' }}>
@@ -1100,39 +1024,16 @@ export default function HomeClient() {
                                 <i className="fas fa-arrow-up-right-from-square ms-1" aria-hidden="true" />
                               </a>
                             </div>
-                            <h4 className="fw-bold mb-0 text-dark" style={{ fontSize: '0.95rem' }}>{instaTitle}</h4>
+                            <h4 className="fw-bold mb-0 text-dark" style={{ fontSize: '1.05rem' }}>{instaTitle}</h4>
                             <small className="text-muted">{instaSubtitle}</small>
                             <p className="small text-muted mt-2 mb-0">{instaDesc}</p>
                           </div>
                         </>
                       )}
                     </div>
-                  );
-                })()}
-
-                {/* Social Channel Links */}
-                <div className="pro-ngo-social-channels p-3 bg-light rounded-3 border">
-                  <h4 className="fw-bold text-dark mb-2" style={{ fontSize: '0.88rem' }}>
-                    <i className="fas fa-share-nodes text-primary me-2" aria-hidden="true" />
-                    {t('phrase.Connect Across Channels')}
-                  </h4>
-                  <div className="d-flex flex-wrap gap-2">
-                    {configuredSocials.map(soc => (
-                      <a
-                        key={soc.id || soc.platform}
-                        href={soc.url}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="pro-ngo-channel-item"
-                      >
-                        <i className={`fab ${soc.icon || (soc.platform === 'youtube' ? 'fa-youtube' : soc.platform === 'instagram' ? 'fa-instagram' : soc.platform === 'twitter' ? 'fa-twitter' : 'fa-facebook-f')}`} aria-hidden="true" />
-                        <span className="text-capitalize">{soc.platform}</span>
-                      </a>
-                    ))}
                   </div>
-                </div>
-
-              </div>
+                );
+              })()}
 
             </div>
           </div>

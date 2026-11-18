@@ -10,7 +10,7 @@ export const SITE_CONFIG = {
   titleTemplate: '%s | NPC Rwanda',
   defaultDescription:
     'Official NPC Rwanda site: discover para-sports, athletes, events, and our work for inclusion through sport.',
-  defaultOgImage: 'https://npcrwanda.org/assets/img/logo.png',
+  defaultOgImage: 'https://npcrwanda.org/assets/img/og-default.jpg',
   locale: 'en_RW',
   address: {
     streetAddress: 'Amahoro National Stadium, Remera',

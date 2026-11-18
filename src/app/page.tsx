@@ -38,10 +38,10 @@ export const metadata: Metadata = {
     type: 'website',
     images: [
       {
-        url: 'https://npcrwanda.org/assets/img/logo.png',
+        url: 'https://npcrwanda.org/assets/img/og-default.jpg',
         width: 1200,
         height: 630,
-        alt: 'National Paralympic Committee of Rwanda (NPC Rwanda) Logo',
+        alt: 'National Paralympic Committee of Rwanda (NPC Rwanda)',
       },
     ],
   },
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
       'Official website of the National Paralympic Committee of Rwanda (NPC Rwanda). Empowering Rwandan para-athletes and fostering inclusion through athletic excellence.',
     site: '@npcrwanda',
     creator: '@npcrwanda',
-    images: ['https://npcrwanda.org/assets/img/logo.png'],
+    images: ['https://npcrwanda.org/assets/img/og-default.jpg'],
   },
   robots: {
     index: true,

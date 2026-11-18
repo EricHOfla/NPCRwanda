@@ -85,7 +85,9 @@ export default function InstagramEmbed({ postUrl }: InstagramEmbedProps) {
       <style jsx>{`
         .instagram-embed-compact {
           width: 100%;
-          height: 520px;
+          height: 100%;
+          min-height: 480px;
+          max-height: 540px;
           overflow: hidden;
           border-radius: 12px;
           display: flex;
@@ -100,7 +102,7 @@ export default function InstagramEmbed({ postUrl }: InstagramEmbedProps) {
         }
 
         .instagram-embed-compact :global(iframe) {
-          max-height: 520px !important;
+          max-height: 540px !important;
         }
 
         @media (max-width: 576px) {
