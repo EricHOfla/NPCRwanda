@@ -43,15 +43,15 @@ export default function NpcAssociationsPage() {
                 <Link href="/">Home</Link>
               </li>
               <li className="breadcrumb-item active" aria-current="page">
-                Associations
+                Organisations
               </li>
             </ol>
           </nav>
           <h1 className="page-title mb-2" data-aos="fade-up" data-aos-delay="50">
-            National Sport Associations
+            National Sport Organisations
           </h1>
           <p className="page-subtitle" data-aos="fade-up" data-aos-delay="100">
-            Dedicated sports associations driving athletic excellence and inclusion in Rwanda.
+            Dedicated sports organisations driving athletic excellence and inclusion in Rwanda.
           </p>
         </div>
       </header>
@@ -61,7 +61,7 @@ export default function NpcAssociationsPage() {
         <div className="container">
           <div className="bg-white border rounded-4 p-3 p-md-4 mb-4 shadow-sm">
             <label htmlFor="member-directory-search" className="form-label fw-semibold mb-2">
-              Find an association or member club
+              Find an organisation by name, acronym, activity, or location
             </label>
             <div className="input-group">
               <span className="input-group-text bg-light border-end-0" aria-hidden="true">

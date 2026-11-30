@@ -203,7 +203,12 @@ export default function HomeClient({ initialData }: HomeClientProps) {
               {/* Dynamic Database Metrics */}
               <div className="pro-ngo-hero__kpis">
 
-                
+               {hasOrganisationsCount && (
+                  <Link href="/members/associations" className="pro-ngo-hero__kpi-card text-decoration-none d-block">
+                    <div className="pro-ngo-hero__kpi-num">{organisationsCount}</div>
+                    <div className="pro-ngo-hero__kpi-label">{t('phrase.National Sport Organisations')}</div>
+                  </Link>
+                )}
               
                {hasDisciplinesCount && (
                   <div className="pro-ngo-hero__kpi-card">
@@ -234,12 +239,7 @@ export default function HomeClient({ initialData }: HomeClientProps) {
                     <div className="pro-ngo-hero__kpi-label">{t('phrase.Registered Athletes')}</div>
                   </div>
                 )}
-                {hasOrganisationsCount && (
-                  <Link href="/members/associations" className="pro-ngo-hero__kpi-card text-decoration-none d-block">
-                    <div className="pro-ngo-hero__kpi-num">{organisationsCount}</div>
-                    <div className="pro-ngo-hero__kpi-label">{t('phrase.National Sport Organisations')}</div>
-                  </Link>
-                )}
+               
               </div> 
                 
             </div>
