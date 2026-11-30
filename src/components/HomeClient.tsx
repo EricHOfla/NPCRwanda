@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React from 'react';
 import Link from 'next/link';
@@ -6,22 +6,42 @@ import InstagramEmbed from '@/components/InstagramEmbed';
 import { useTranslation } from '@/context/LanguageContext';
 import { useData } from '@/context/DataContext';
 import { isAnnouncementCategory } from '@/lib/newsUtils';
+import type { SSRHomeData } from '@/lib/serverData';
 
-export default function HomeClient() {
+interface HomeClientProps {
+  initialData?: SSRHomeData | null;
+}
+
+export default function HomeClient({ initialData }: HomeClientProps) {
   const { t } = useTranslation();
   const {
-    athletes,
-    news,
-    events,
-    sports,
-    partners,
-    siteContent,
+    athletes: liveAthletes,
+    news: liveNews,
+    events: liveEvents,
+    sports: liveSports,
+    partners: livePartners,
+    siteContent: liveSiteContent,
     governanceDocs,
     governancePolicies,
-    npcClubs,
-    dpscoContacts,
-    socialLinks,
+    npcClubs: liveNpcClubs,
+    dpscoContacts: liveDpscoContacts,
+    socialLinks: liveSocialLinks,
   } = useData();
+
+  // Use live data if available (non-empty), otherwise fall back to SSR seed data
+  const athletes = liveAthletes.length > 0 ? liveAthletes : (initialData?.athletes ?? []);
+  const news = liveNews.length > 0 ? liveNews : (initialData?.news ?? []);
+  const events = liveEvents.length > 0 ? liveEvents : (initialData?.events ?? []);
+  const sports = liveSports.length > 0 ? liveSports : (initialData?.sports ?? []);
+  const partners = livePartners.length > 0 ? livePartners : (initialData?.partners ?? []);
+  const npcClubs = liveNpcClubs.length > 0 ? liveNpcClubs : (initialData?.npcClubs ?? []);
+  const dpscoContacts = liveDpscoContacts.length > 0 ? liveDpscoContacts : (initialData?.dpscoContacts ?? []);
+  const socialLinks = liveSocialLinks.length > 0 ? liveSocialLinks : (initialData?.socialLinks ?? []);
+
+  // For siteContent: merge SSR data as base, then override with live data
+  const siteContent = Object.keys(liveSiteContent).length > 0
+    ? liveSiteContent
+    : (initialData?.siteContentMap ?? {});
 
   // Helper to fetch database-backed site text or fallback
   const getSiteText = (key: string, fallback: string) => siteContent[key] || fallback;
@@ -455,7 +475,7 @@ export default function HomeClient() {
             <span className="pro-ngo-eyebrow">{getSiteText('community.eyebrow', 'Get Involved')}</span>
             <h2 className="pro-ngo-heading">{getSiteText('community.title', 'Connect with NPC Rwanda')}</h2>
             <p className="pro-ngo-subhead pro-ngo-subhead--center">
-              {getSiteText('community.desc', 'Find your place in RwandaÃƒÂ¢Ã¢â€šÂ¬Ã¢â€žÂ¢s para-sport community, connect with local coordinators, or support inclusive sport.')}
+              {getSiteText('community.desc', 'Find your place in RwandaÃƒÆ’Ã‚Â¢ÃƒÂ¢Ã¢â‚¬Å¡Ã‚Â¬ÃƒÂ¢Ã¢â‚¬Å¾Ã‚Â¢s para-sport community, connect with local coordinators, or support inclusive sport.')}
             </p>
           </div>
           <div className="row g-3">
@@ -848,7 +868,7 @@ export default function HomeClient() {
                             <h4 className="pro-ngo-fixture-title">{displayEvent.title}</h4>
                             <span className="pro-ngo-fixture-venue">
                               <i className="fas fa-location-dot me-1 text-warning" aria-hidden="true" />
-                              {displayEvent.location} • {displayEvent.category}
+                              {displayEvent.location} â€¢ {displayEvent.category}
                             </span>
                           </div>
                         </Link>
@@ -985,7 +1005,7 @@ export default function HomeClient() {
                           </div>
                         </>
                       ) : (
-                        /* Fallback — no post URL configured: styled gradient card with link */
+                        /* Fallback â€” no post URL configured: styled gradient card with link */
                         <>
                           <a
                             href={instaUrl}

@@ -6,13 +6,17 @@ import {
   getOrganizationJsonLd,
   getWebSiteJsonLd,
 } from '@/lib/seo';
+import { getHomeSSRData, type SSRHomeData } from '@/lib/serverData';
+
+// Revalidate every 5 minutes so Google always gets fresh content
+export const revalidate = 300;
 
 export const metadata: Metadata = {
   title: {
     absolute: 'NPC Rwanda - National Paralympic Committee of Rwanda | Official Website',
   },
   description:
-    'Official website of the National Paralympic Committee of Rwanda (NPC Rwanda). Empowering Rwandan para-athletes, promoting sitting volleyball and para-athletics, and driving inclusion across Rwanda.',
+    "Official website of the National Paralympic Committee of Rwanda (NPC Rwanda), based in Kigali, Rwanda. Empowering Rwandan para-athletes in sitting volleyball, para-athletics, and more — Rwanda's voice in the Paralympic movement.",
   alternates: {
     canonical: 'https://npcrwanda.org',
   },
@@ -67,9 +71,18 @@ export const metadata: Metadata = {
   },
 };
 
-export default function HomePage() {
+export default async function HomePage() {
   const organizationSchema = getOrganizationJsonLd();
   const websiteSchema = getWebSiteJsonLd();
+
+  // Fetch data server-side so Googlebot sees real content in the initial HTML
+  let ssrData: SSRHomeData | null = null;
+  try {
+    ssrData = await getHomeSSRData();
+  } catch (err) {
+    // If the DB is unavailable at build/render time, degrade gracefully to client-only rendering
+    console.error('[HomePage SSR] Failed to fetch server data:', err);
+  }
 
   return (
     <>
@@ -81,7 +94,7 @@ export default function HomePage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
       />
-      <HomeClient />
+      <HomeClient initialData={ssrData} />
     </>
   );
 }
