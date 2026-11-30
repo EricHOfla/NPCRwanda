@@ -348,7 +348,14 @@ model DpscoContact {
   id          String   @id @default(uuid())
   province    String
   district    String
-  coordinator String
+  coordinator    String   @default("")
+  presidentName  String?
+  presidentPhone String?
+  presidentEmail String?
+  sgName         String?
+  sgPhone        String?
+  sgEmail        String?
+  website        String?
   phone       String
   email       String
   active      Boolean  @default(true)

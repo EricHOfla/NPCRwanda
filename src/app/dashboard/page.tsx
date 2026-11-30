@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { useDebounce } from '@/hooks/useDebounce';
@@ -724,16 +724,35 @@ export default function DashboardPage() {
     setFedForm({ name: '', logo: '', website: '', role: '', desc: '', order: 0, active: true });
   };
 
+  const emptyDpscoForm = {
+    province: 'Kigali City',
+    district: '',
+    coordinator: '',
+    phone: '',
+    email: '',
+    presidentName: '',
+    presidentPhone: '',
+    presidentEmail: '',
+    sgName: '',
+    sgPhone: '',
+    sgEmail: '',
+    website: '',
+    active: true,
+  };
   const [dpscoFormOpen, setDpscoFormOpen] = useState(false);
   const [editingDpscoId, setEditingDpscoId] = useState<string | null>(null);
-  const [dpscoForm, setDpscoForm] = useState({ province: 'Kigali City', district: '', coordinator: '', phone: '', email: '', active: true });
+  const [dpscoForm, setDpscoForm] = useState(emptyDpscoForm);
 
   const handleDpscoSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (editingDpscoId) await updateDpscoContact({ id: editingDpscoId, ...dpscoForm });
-    else await addDpscoContact(dpscoForm);
+    const payload = {
+      ...dpscoForm,
+      coordinator: dpscoForm.coordinator || dpscoForm.presidentName || '',
+    };
+    if (editingDpscoId) await updateDpscoContact({ id: editingDpscoId, ...payload });
+    else await addDpscoContact(payload);
     setDpscoFormOpen(false); setEditingDpscoId(null);
-    setDpscoForm({ province: 'Kigali City', district: '', coordinator: '', phone: '', email: '', active: true });
+    setDpscoForm(emptyDpscoForm);
   };
 
   const [partnerFormOpen, setPartnerFormOpen] = useState(false);
@@ -5403,41 +5422,178 @@ uploadMediaFile={uploadMediaFile}
 
               {/* DPSCO Contacts */}
               <div className="mb-5">
-                <div className="d-flex justify-content-between align-items-center mb-3">
+                <div className="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
                   <h3 className="h5 fw-bold mb-0">DPSCO Member</h3>
-                  <button onClick={() => { setEditingDpscoId(null); setDpscoFormOpen(!dpscoFormOpen); }} hidden={!canManageMembers} className="btn btn-primary btn-sm fw-bold px-4">
+                  <button
+                    onClick={() => {
+                      if (dpscoFormOpen) {
+                        setDpscoFormOpen(false);
+                        setEditingDpscoId(null);
+                        setDpscoForm(emptyDpscoForm);
+                      } else {
+                        setEditingDpscoId(null);
+                        setDpscoForm(emptyDpscoForm);
+                        setDpscoFormOpen(true);
+                      }
+                    }}
+                    hidden={!canManageMembers}
+                    className="btn btn-primary btn-sm fw-bold px-4"
+                  >
                     <i className="fas fa-plus me-2"></i> {dpscoFormOpen ? 'Close Form' : 'New DPSCO Contact'}
                   </button>
                 </div>
                 {dpscoFormOpen && (
                   <form onSubmit={handleDpscoSubmit} className="custom-card p-4 mb-4 row g-3 bg-light border">
-                    <div className="col-md-4"><label className="form-label small fw-bold">Province</label>
+                    <div className="col-md-4">
+                      <label className="form-label small fw-bold">Province</label>
                       <select className="form-select" value={dpscoForm.province} onChange={e => setDpscoForm({...dpscoForm, province: e.target.value})}>
-                        <option value="Kigali City">Kigali City</option><option value="Northern Province">Northern Province</option><option value="Southern Province">Southern Province</option><option value="Eastern Province">Eastern Province</option><option value="Western Province">Western Province</option>
+                        <option value="Kigali City">Kigali City</option>
+                        <option value="Northern Province">Northern Province</option>
+                        <option value="Southern Province">Southern Province</option>
+                        <option value="Eastern Province">Eastern Province</option>
+                        <option value="Western Province">Western Province</option>
                       </select>
                     </div>
-                    <div className="col-md-4"><label className="form-label small fw-bold">District</label><input type="text" className="form-control" required value={dpscoForm.district} onChange={e => setDpscoForm({ ...dpscoForm, district: e.target.value })} /></div>
-                    <div className="col-md-4"><label className="form-label small fw-bold">Coordinator</label><input type="text" className="form-control" required value={dpscoForm.coordinator} onChange={e => setDpscoForm({ ...dpscoForm, coordinator: e.target.value })} /></div>
-                    <div className="col-md-6"><label className="form-label small fw-bold">Phone</label><input type="text" className="form-control" required value={dpscoForm.phone} onChange={e => setDpscoForm({ ...dpscoForm, phone: e.target.value })} /></div>
-                    <div className="col-md-6"><label className="form-label small fw-bold">Email</label><input type="email" className="form-control" required value={dpscoForm.email} onChange={e => setDpscoForm({ ...dpscoForm, email: e.target.value })} /></div>
-                    <div className="col-12"><button type="submit" className="btn btn-primary btn-sm px-4">Save Contact</button></div>
+                    <div className="col-md-4">
+                      <label className="form-label small fw-bold">District</label>
+                      <input type="text" className="form-control" required value={dpscoForm.district} onChange={e => setDpscoForm({ ...dpscoForm, district: e.target.value })} />
+                    </div>
+                    <div className="col-md-4">
+                      <label className="form-label small fw-bold">Website Link (Optional)</label>
+                      <input type="url" className="form-control" placeholder="https://example.org" value={dpscoForm.website} onChange={e => setDpscoForm({ ...dpscoForm, website: e.target.value })} />
+                    </div>
+
+                    <div className="col-12 pt-2 border-top">
+                      <span className="small fw-bold text-primary text-uppercase">President Details</span>
+                    </div>
+                    <div className="col-md-4">
+                      <label className="form-label small fw-bold">President Name</label>
+                      <input type="text" className="form-control" value={dpscoForm.presidentName} onChange={e => setDpscoForm({ ...dpscoForm, presidentName: e.target.value })} />
+                    </div>
+                    <div className="col-md-4">
+                      <label className="form-label small fw-bold">President Phone</label>
+                      <input type="text" className="form-control" value={dpscoForm.presidentPhone} onChange={e => setDpscoForm({ ...dpscoForm, presidentPhone: e.target.value })} />
+                    </div>
+                    <div className="col-md-4">
+                      <label className="form-label small fw-bold">President Email</label>
+                      <input type="email" className="form-control" value={dpscoForm.presidentEmail} onChange={e => setDpscoForm({ ...dpscoForm, presidentEmail: e.target.value })} />
+                    </div>
+
+                    <div className="col-12 pt-2 border-top">
+                      <span className="small fw-bold text-primary text-uppercase">Secretary General (SG) Details</span>
+                    </div>
+                    <div className="col-md-4">
+                      <label className="form-label small fw-bold">SG Name</label>
+                      <input type="text" className="form-control" value={dpscoForm.sgName} onChange={e => setDpscoForm({ ...dpscoForm, sgName: e.target.value })} />
+                    </div>
+                    <div className="col-md-4">
+                      <label className="form-label small fw-bold">SG Phone</label>
+                      <input type="text" className="form-control" value={dpscoForm.sgPhone} onChange={e => setDpscoForm({ ...dpscoForm, sgPhone: e.target.value })} />
+                    </div>
+                    <div className="col-md-4">
+                      <label className="form-label small fw-bold">SG Email</label>
+                      <input type="email" className="form-control" value={dpscoForm.sgEmail} onChange={e => setDpscoForm({ ...dpscoForm, sgEmail: e.target.value })} />
+                    </div>
+
+                    <div className="col-12 pt-2 border-top">
+                      <span className="small fw-bold text-muted text-uppercase">Member General Contact</span>
+                    </div>
+                    <div className="col-md-6">
+                      <label className="form-label small fw-bold">Member Phone</label>
+                      <input type="text" className="form-control" value={dpscoForm.phone} onChange={e => setDpscoForm({ ...dpscoForm, phone: e.target.value })} />
+                    </div>
+                    <div className="col-md-6">
+                      <label className="form-label small fw-bold">Member Email</label>
+                      <input type="email" className="form-control" value={dpscoForm.email} onChange={e => setDpscoForm({ ...dpscoForm, email: e.target.value })} />
+                    </div>
+                    <div className="col-12">
+                      <button type="submit" className="btn btn-primary btn-sm px-4">Save Contact</button>
+                    </div>
                   </form>
                 )}
-                <div className="table-responsive bg-white rounded shadow-sm border"><table className="table table-hover align-middle mb-0"><thead className="table-light"><tr><th>Province</th><th>District</th><th>Coordinator</th><th>Phone</th><th>Email</th><th>Actions</th></tr></thead><tbody>
-                  {paginate(dpscoContacts, currentPage.dpsco, pageSizes.dpsco).map(p => (
-                    <tr key={p.id}>
-                      <td><span className="badge bg-secondary-soft text-secondary">{p.province}</span></td>
-                      <td className="fw-bold">{p.district}</td>
-                      <td>{p.coordinator}</td>
-                      <td>{p.phone}</td>
-                      <td>{p.email}</td>
-                      <td>
-                        <button onClick={() => { setDpscoForm(p); setEditingDpscoId(p.id); setDpscoFormOpen(true); }} className="btn btn-sm btn-outline-primary py-0 px-2 me-2" title="Edit DPSCO contact" hidden={!canManageMembers}><i className="fas fa-pen" /></button>
-                        <button onClick={() => { if(confirm('Delete?')) deleteDpscoContact(p.id); }} className="btn btn-sm btn-outline-danger py-0 px-2" title="Delete contact" hidden={!canDeleteMembers}><i className="fas fa-trash" /></button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody></table></div>
+                <div className="table-responsive bg-white rounded shadow-sm border" style={{ overflowX: 'auto' }}>
+                  <table className="table table-hover align-middle mb-0" style={{ minWidth: '820px' }}>
+                    <thead className="table-light">
+                      <tr>
+                        <th>District &amp; Province</th>
+                        <th>President</th>
+                        <th>Secretary General (SG)</th>
+                        <th>Member Contact</th>
+                        <th>Website</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {paginate(dpscoContacts, currentPage.dpsco, pageSizes.dpsco).map(p => (
+                        <tr key={p.id}>
+                          <td>
+                            <div className="fw-bold text-dark">{p.district}</div>
+                            <span className="badge bg-secondary-soft text-secondary">{p.province}</span>
+                          </td>
+                          <td className="small">
+                            <div className="fw-semibold text-dark">{p.presidentName || p.coordinator || '—'}</div>
+                            {p.presidentPhone && <div className="text-muted">{p.presidentPhone}</div>}
+                            {p.presidentEmail && <div className="text-muted">{p.presidentEmail}</div>}
+                          </td>
+                          <td className="small">
+                            <div className="fw-semibold text-dark">{p.sgName || '—'}</div>
+                            {p.sgPhone && <div className="text-muted">{p.sgPhone}</div>}
+                            {p.sgEmail && <div className="text-muted">{p.sgEmail}</div>}
+                          </td>
+                          <td className="small">
+                            <div>{p.phone || '—'}</div>
+                            <div className="text-muted">{p.email || '—'}</div>
+                          </td>
+                          <td className="small">
+                            {p.website ? (
+                              <a href={/^https?:\/\//i.test(p.website) ? p.website : `https://${p.website}`} target="_blank" rel="noopener noreferrer" className="text-primary text-decoration-none">
+                                <i className="fas fa-external-link-alt me-1" /> Link
+                              </a>
+                            ) : (
+                              <span className="text-muted">—</span>
+                            )}
+                          </td>
+                          <td style={{ whiteSpace: 'nowrap' }}>
+                            <button
+                              onClick={() => {
+                                setDpscoForm({
+                                  province: p.province,
+                                  district: p.district,
+                                  coordinator: p.coordinator || '',
+                                  phone: p.phone || '',
+                                  email: p.email || '',
+                                  presidentName: p.presidentName || '',
+                                  presidentPhone: p.presidentPhone || '',
+                                  presidentEmail: p.presidentEmail || '',
+                                  sgName: p.sgName || '',
+                                  sgPhone: p.sgPhone || '',
+                                  sgEmail: p.sgEmail || '',
+                                  website: p.website || '',
+                                  active: p.active,
+                                });
+                                setEditingDpscoId(p.id);
+                                setDpscoFormOpen(true);
+                              }}
+                              className="btn btn-sm btn-outline-primary py-0 px-2 me-2"
+                              title="Edit DPSCO contact"
+                              hidden={!canManageMembers}
+                            >
+                              <i className="fas fa-pen" />
+                            </button>
+                            <button
+                              onClick={() => { if(confirm('Delete?')) deleteDpscoContact(p.id); }}
+                              className="btn btn-sm btn-outline-danger py-0 px-2"
+                              title="Delete contact"
+                              hidden={!canDeleteMembers}
+                            >
+                              <i className="fas fa-trash" />
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
                 {dpscoContacts.length > 0 && (
                   <PaginationComponent 
                     currentPage={currentPage.dpsco} 

@@ -1,0 +1,8 @@
+-- AlterTable
+ALTER TABLE "DpscoContact" ADD COLUMN IF NOT EXISTS "presidentName" TEXT;
+ALTER TABLE "DpscoContact" ADD COLUMN IF NOT EXISTS "presidentPhone" TEXT;
+ALTER TABLE "DpscoContact" ADD COLUMN IF NOT EXISTS "presidentEmail" TEXT;
+ALTER TABLE "DpscoContact" ADD COLUMN IF NOT EXISTS "sgName" TEXT;
+ALTER TABLE "DpscoContact" ADD COLUMN IF NOT EXISTS "sgPhone" TEXT;
+ALTER TABLE "DpscoContact" ADD COLUMN IF NOT EXISTS "sgEmail" TEXT;
+ALTER TABLE "DpscoContact" ADD COLUMN IF NOT EXISTS "website" TEXT;

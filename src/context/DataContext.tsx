@@ -221,6 +221,13 @@ export interface NpcFederation {
 }
 
 export interface DpscoContact {
+  presidentName?: string | null;
+  presidentPhone?: string | null;
+  presidentEmail?: string | null;
+  sgName?: string | null;
+  sgPhone?: string | null;
+  sgEmail?: string | null;
+  website?: string | null;
   id: string;
   province: string;
   district: string;

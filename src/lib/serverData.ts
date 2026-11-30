@@ -67,6 +67,13 @@ export interface SSRHomeData {
     coordinator: string;
     phone: string;
     email: string;
+    presidentName: string | null;
+    presidentPhone: string | null;
+    presidentEmail: string | null;
+    sgName: string | null;
+    sgPhone: string | null;
+    sgEmail: string | null;
+    website: string | null;
     active: boolean;
   }>;
   npcClubs: Array<{
@@ -210,6 +217,13 @@ export async function getHomeSSRData(): Promise<SSRHomeData> {
       coordinator: d.coordinator,
       phone: d.phone,
       email: d.email,
+      presidentName: d.presidentName ?? null,
+      presidentPhone: d.presidentPhone ?? null,
+      presidentEmail: d.presidentEmail ?? null,
+      sgName: d.sgName ?? null,
+      sgPhone: d.sgPhone ?? null,
+      sgEmail: d.sgEmail ?? null,
+      website: d.website ?? null,
       active: d.active,
     })),
     npcClubs: clubsRaw.map((c) => ({

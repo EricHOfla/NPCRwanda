@@ -311,6 +311,13 @@ const MIGRATION_STATEMENTS = [
 
   // 2. Incremental column additions (self-healing for columns added over time)
   `ALTER TABLE "Career" ADD COLUMN IF NOT EXISTS "deadline" TEXT`,
+  `ALTER TABLE "DpscoContact" ADD COLUMN IF NOT EXISTS "presidentName" TEXT`,
+  `ALTER TABLE "DpscoContact" ADD COLUMN IF NOT EXISTS "presidentPhone" TEXT`,
+  `ALTER TABLE "DpscoContact" ADD COLUMN IF NOT EXISTS "presidentEmail" TEXT`,
+  `ALTER TABLE "DpscoContact" ADD COLUMN IF NOT EXISTS "sgName" TEXT`,
+  `ALTER TABLE "DpscoContact" ADD COLUMN IF NOT EXISTS "sgPhone" TEXT`,
+  `ALTER TABLE "DpscoContact" ADD COLUMN IF NOT EXISTS "sgEmail" TEXT`,
+  `ALTER TABLE "DpscoContact" ADD COLUMN IF NOT EXISTS "website" TEXT`,
   `ALTER TABLE "Career" ADD COLUMN IF NOT EXISTS "applicants" INTEGER NOT NULL DEFAULT 0`,
   `ALTER TABLE "Career" ADD COLUMN IF NOT EXISTS "status" TEXT NOT NULL DEFAULT 'Open'`,
   `ALTER TABLE "Leader" ADD COLUMN IF NOT EXISTS "order" INTEGER NOT NULL DEFAULT 0`,
