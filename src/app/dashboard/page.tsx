@@ -1,4 +1,4 @@
-'use client';
+﻿'use client';
 
 import React, { useState, useEffect, useMemo, useCallback, useRef } from 'react';
 import { useDebounce } from '@/hooks/useDebounce';
@@ -5508,54 +5508,6 @@ uploadMediaFile={uploadMediaFile}
               </div>
 
 
-              {/* Federations */}
-              <div className="mb-5">
-                <div className="d-flex justify-content-between align-items-center mb-3">
-                  <h3 className="h5 fw-bold mb-0">NPC Federations</h3>
-                  <button onClick={() => { setEditingFedId(null); setFedFormOpen(!fedFormOpen); }} hidden={!canManageMembers} className="btn btn-primary btn-sm fw-bold px-4">
-                    <i className="fas fa-plus me-2"></i> {fedFormOpen ? 'Close Form' : 'New Federation'}
-                  </button>
-                </div>
-                {fedFormOpen && (
-                  <form onSubmit={handleFedSubmit} className="custom-card p-4 mb-4 row g-3 bg-light border">
-                    <div className="col-md-6"><label className="form-label small fw-bold">Name</label><input type="text" className="form-control" required value={fedForm.name} onChange={e => setFedForm({ ...fedForm, name: e.target.value })} /></div>
-                    <div className="col-md-6"><label className="form-label small fw-bold">Role</label><input type="text" className="form-control" required value={fedForm.role} onChange={e => setFedForm({ ...fedForm, role: e.target.value })} /></div>
-                    <div className="col-md-6"><label className="form-label small fw-bold">Website</label><input type="text" className="form-control" value={fedForm.website} onChange={e => setFedForm({ ...fedForm, website: e.target.value })} /></div>
-                    <div className="col-md-6">
-                        <CMSImageField 
-                          label="Federation Logo" 
-                          value={fedForm.logo} 
-                          onChange={(url) => setFedForm({ ...fedForm, logo: url })}
-uploadMediaFile={uploadMediaFile} 
-                          category="partners"
-                          entity={fedForm.name || 'federation'}
-                        />
-                    </div>
-                    <div className="col-12"><label className="form-label small fw-bold">Description</label><textarea className="form-control" required value={fedForm.desc} onChange={e => setFedForm({ ...fedForm, desc: e.target.value })} rows={3}></textarea></div>
-                    <div className="col-12"><button type="submit" className="btn btn-primary btn-sm px-4">Save Federation</button></div>
-                  </form>
-                )}
-                <div className="table-responsive bg-white rounded shadow-sm border"><table className="table table-hover align-middle mb-0"><thead className="table-light"><tr><th>Logo</th><th>Name</th><th>Role</th><th>Actions</th></tr></thead><tbody>
-                  {paginate(npcFederations, currentPage.federations, pageSizes.federations).map(p => (
-                    <tr key={p.id}>
-                      <td><img src={p.logo} alt={p.name} style={{width:'40px'}} /></td>
-                      <td className="fw-bold">{p.name}</td>
-                      <td>{p.role}</td>
-                      <td>
-                        <button onClick={() => { setFedForm({name:p.name, logo:p.logo, website:p.website||'', role:p.role, desc:p.desc, order:p.order, active:p.active}); setEditingFedId(p.id); setFedFormOpen(true); }} className="btn btn-sm btn-outline-primary py-0 px-2 me-2" title="Edit federation" hidden={!canManageMembers}><i className="fas fa-pen" /></button>
-                        <button onClick={() => { if(confirm('Delete?')) deleteNpcFederation(p.id); }} className="btn btn-sm btn-outline-danger py-0 px-2" title="Delete federation" hidden={!canDeleteMembers}><i className="fas fa-trash" /></button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody></table></div>
-                {npcFederations.length > 0 && (
-                  <PaginationComponent 
-                    currentPage={currentPage.federations} 
-                    totalPages={totalPages(npcFederations.length, pageSizes.federations)}
-                    onPageChange={(page) => setCurrentPage({ ...currentPage, federations: page })}
-                  />
-                )}
-              </div>
 
               {/* DPSCO Contacts */}
               <div className="mb-5">
