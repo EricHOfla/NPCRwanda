@@ -198,10 +198,28 @@ export default function HomeClient({ initialData }: HomeClientProps) {
 
               {/* Dynamic Database Metrics */}
               <div className="pro-ngo-hero__kpis">
+              
+               {hasDisciplinesCount && (
+                  <div className="pro-ngo-hero__kpi-card">
+                    <div className="pro-ngo-hero__kpi-num">{disciplinesCount}</div>
+                    <div className="pro-ngo-hero__kpi-label">{t('phrase.Sport Disciplines')}</div>
+                  </div>
+                )}
+
+                {hasClubsCount && (
+                  <div className="pro-ngo-hero__kpi-card">
+                    <div className="pro-ngo-hero__kpi-num">{clubsCount}</div>
+                    <div className="pro-ngo-hero__kpi-label">{t('phrase.Sport Clubs')}</div>
+                  </div>
+                )}
+              </div>
+
                 {hasDistrictCount && (
                   <div className="pro-ngo-hero__kpi-card">
                     <div className="pro-ngo-hero__kpi-num">{districtsCount}</div>
-                    <div className="pro-ngo-hero__kpi-label">{t('phrase.Districts (DPSCO)')}</div>
+                    <div className="pro-ngo-hero__kpi-label">
+                      {t('phrase.Sport Teams')}
+                      </div>
                   </div>
                 )}
                 {hasAthletesCount && (
@@ -210,19 +228,8 @@ export default function HomeClient({ initialData }: HomeClientProps) {
                     <div className="pro-ngo-hero__kpi-label">{t('phrase.Registered Athletes')}</div>
                   </div>
                 )}
-                {hasDisciplinesCount && (
-                  <div className="pro-ngo-hero__kpi-card">
-                    <div className="pro-ngo-hero__kpi-num">{disciplinesCount}</div>
-                    <div className="pro-ngo-hero__kpi-label">{t('phrase.Sport Disciplines')}</div>
-                  </div>
-                )}
-                {hasClubsCount && (
-                  <div className="pro-ngo-hero__kpi-card">
-                    <div className="pro-ngo-hero__kpi-num">{clubsCount}</div>
-                    <div className="pro-ngo-hero__kpi-label">{t('phrase.Member Clubs')}</div>
-                  </div>
-                )}
-              </div>
+               
+                
             </div>
 
             {/* Right Column: Hero Visual Showcase from Database */}
