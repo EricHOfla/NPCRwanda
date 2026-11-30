@@ -313,7 +313,16 @@ model NpcAssociation {
   name       String
   acronym    String
   desc       String   @db.Text
-  activities String[]
+  activities     String[]
+  phone          String?
+  email          String?
+  presidentName  String?
+  presidentPhone String?
+  presidentEmail String?
+  sgName         String?
+  sgPhone        String?
+  sgEmail        String?
+  website        String?
   icon       String
   order      Int      @default(0)
   active     Boolean  @default(true)

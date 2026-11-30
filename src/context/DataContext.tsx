@@ -191,6 +191,15 @@ export interface SiteContent {
 }
 
 export interface NpcAssociation {
+  phone?: string | null;
+  email?: string | null;
+  presidentName?: string | null;
+  presidentPhone?: string | null;
+  presidentEmail?: string | null;
+  sgName?: string | null;
+  sgPhone?: string | null;
+  sgEmail?: string | null;
+  website?: string | null;
   id: string;
   name: string;
   acronym: string;

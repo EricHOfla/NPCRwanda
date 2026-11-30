@@ -2,22 +2,27 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { useTranslation } from '@/context/LanguageContext';
 import { useData } from '@/context/DataContext';
+import MemberDirectoryCardContacts from '@/components/members/MemberDirectoryCardContacts';
 
 export default function NpcAssociationsPage() {
-  const { t } = useTranslation();
-
   const { npcAssociations, npcClubs, loading } = useData();
   const [search, setSearch] = useState('');
   const query = search.trim().toLowerCase();
-  const associations = npcAssociations.filter(a => a.active);
-  const clubs = npcClubs.filter(c => c.active);
-  const filteredAssociations = associations.filter(a =>
-    !query || [a.name, a.acronym, a.desc, ...(a.activities || [])].some(value => value.toLowerCase().includes(query))
+  const associations = npcAssociations.filter((a) => a.active);
+  const clubs = npcClubs.filter((c) => c.active);
+  const filteredAssociations = associations.filter(
+    (a) =>
+      !query ||
+      [a.name, a.acronym, a.desc, ...(a.activities || [])].some((value) =>
+        value.toLowerCase().includes(query)
+      )
   );
-  const filteredClubs = clubs.filter(c =>
-    !query || c.name.toLowerCase().includes(query) || c.location.toLowerCase().includes(query)
+  const filteredClubs = clubs.filter(
+    (c) =>
+      !query ||
+      c.name.toLowerCase().includes(query) ||
+      c.location.toLowerCase().includes(query)
   );
 
   return (
@@ -28,9 +33,7 @@ export default function NpcAssociationsPage() {
           <nav aria-label="breadcrumb" data-aos="fade-up">
             <ol className="breadcrumb mb-2">
               <li className="breadcrumb-item">
-                <Link href="/">
-                  Home
-                </Link>
+                <Link href="/">Home</Link>
               </li>
               <li className="breadcrumb-item active" aria-current="page">
                 Associations
@@ -63,17 +66,22 @@ export default function NpcAssociationsPage() {
                 className="form-control border-start-0 py-2"
                 placeholder="Search by name, sport, activity, or location..."
                 value={search}
-                onChange={event => setSearch(event.target.value)}
+                onChange={(event) => setSearch(event.target.value)}
                 aria-describedby="member-directory-count"
               />
               {search && (
-                <button type="button" className="btn btn-outline-secondary" onClick={() => setSearch('')}>
+                <button
+                  type="button"
+                  className="btn btn-outline-secondary"
+                  onClick={() => setSearch('')}
+                >
                   Clear
                 </button>
               )}
             </div>
             <p id="member-directory-count" className="small text-muted mt-2 mb-0" aria-live="polite">
-              Showing {filteredAssociations.length} of {associations.length} associations and {filteredClubs.length} of {clubs.length} member clubs.
+              Showing {filteredAssociations.length} of {associations.length} associations and{' '}
+              {filteredClubs.length} of {clubs.length} member clubs.
             </p>
           </div>
           {loading && associations.length === 0 ? (
@@ -89,45 +97,78 @@ export default function NpcAssociationsPage() {
           ) : (
             <div className="row g-4 mb-5">
               {filteredAssociations.map((assoc, idx) => (
-                <div key={assoc.id || idx} className="col-md-6" data-aos="fade-up" data-aos-delay={idx * 100}>
-                  <div className="card association-directory-card h-100 border-0 shadow-sm p-4" style={{ borderRadius: '16px' }}>
+                <div
+                  key={assoc.id || idx}
+                  className="col-lg-6"
+                  data-aos="fade-up"
+                  data-aos-delay={idx * 100}
+                >
+                  <div
+                    className="card association-directory-card h-100 border-0 shadow-sm p-3 p-sm-4 d-flex flex-column"
+                    style={{ borderRadius: '16px', background: '#fff' }}
+                  >
                     <div className="d-flex align-items-center mb-3">
                       <div
-                        className="d-flex align-items-center justify-content-center text-white me-3"
+                        className="d-flex align-items-center justify-content-center text-white me-3 flex-shrink-0"
                         style={{
-                          width: '50px',
-                          height: '50px',
+                          width: '46px',
+                          height: '46px',
                           borderRadius: '10px',
-                          background: 'linear-gradient(135deg, var(--dark-blue) 0%, var(--primary-blue) 100%)',
+                          background:
+                            'linear-gradient(135deg, var(--dark-blue) 0%, var(--primary-blue) 100%)',
                         }}
                       >
                         <i className={`fas ${assoc.icon || 'fa-users'} fa-lg`}></i>
                       </div>
-                      <div>
+                      <div style={{ minWidth: 0 }}>
                         <h2 className="h5 fw-bold mb-0 text-dark">{assoc.name}</h2>
-                        <span className="badge bg-primary-soft text-primary mt-1">{assoc.acronym}</span>
+                        <span className="badge bg-primary-soft text-primary mt-1">
+                          {assoc.acronym}
+                        </span>
                       </div>
                     </div>
-                    <p className="text-muted small mb-3">{assoc.desc}</p>
+
+                    <p className="text-muted small mb-3" style={{ lineHeight: 1.55 }}>
+                      {assoc.desc}
+                    </p>
+
                     {assoc.activities && assoc.activities.length > 0 && (
-                      <div>
-                        <h4 className="h6 fw-bold text-dark mb-2">Key Activities & Disciplines:</h4>
-                        <ul className="list-unstyled mb-0 row g-1">
+                      <div className="mb-3">
+                        <div className="d-flex flex-wrap gap-1">
                           {assoc.activities.map((act, i) => (
-                            <li key={i} className="col-12 text-muted small">
-                              <i className="fas fa-check-circle text-success me-2"></i> {act}
-                            </li>
+                            <span
+                              key={i}
+                              className="badge bg-light text-secondary border fw-normal"
+                              style={{ fontSize: '0.73rem' }}
+                            >
+                              <i className="fas fa-check-circle text-success me-1" />
+                              {act}
+                            </span>
                           ))}
-                        </ul>
+                        </div>
                       </div>
                     )}
+
+                    <MemberDirectoryCardContacts
+                      president={{
+                        name: assoc.presidentName,
+                        phone: assoc.presidentPhone,
+                        email: assoc.presidentEmail,
+                      }}
+                      sg={{
+                        name: assoc.sgName,
+                        phone: assoc.sgPhone,
+                        email: assoc.sgEmail,
+                      }}
+                      memberPhone={assoc.phone}
+                      memberEmail={assoc.email}
+                      website={assoc.website}
+                    />
                   </div>
                 </div>
               ))}
             </div>
           )}
-
-          
         </div>
       </section>
     </main>

@@ -3,6 +3,7 @@
 import React, { useState, useMemo } from 'react';
 import Link from 'next/link';
 import { useData } from '@/context/DataContext';
+import MemberDirectoryCardContacts from '@/components/members/MemberDirectoryCardContacts';
 
 const DEFAULT_PROVINCES = [
   'Kigali City',
@@ -11,13 +12,6 @@ const DEFAULT_PROVINCES = [
   'Eastern Province',
   'Western Province',
 ];
-
-function normalizeWebsiteUrl(url?: string | null): string | null {
-  const trimmed = (url || '').trim();
-  if (!trimmed) return null;
-  if (/^https?:\/\//i.test(trimmed)) return trimmed;
-  return `https://${trimmed}`;
-}
 
 export default function DpscoContactsPage() {
   const { dpscoContacts, loading } = useData();
@@ -112,196 +106,57 @@ export default function DpscoContactsPage() {
             </div>
           ) : (
             <div className="row g-4" data-aos="fade-up" data-aos-delay="100">
-              {currentDistricts.map((dist) => {
-                const presidentName = dist.presidentName?.trim() || dist.coordinator?.trim() || '';
-                const presidentPhone = dist.presidentPhone?.trim() || '';
-                const presidentEmail = dist.presidentEmail?.trim() || '';
-
-                const sgName = dist.sgName?.trim() || '';
-                const sgPhone = dist.sgPhone?.trim() || '';
-                const sgEmail = dist.sgEmail?.trim() || '';
-
-                const memberPhone = dist.phone?.trim() || '';
-                const memberEmail = dist.email?.trim() || '';
-                const websiteHref = normalizeWebsiteUrl(dist.website);
-
-                const hasPresident = Boolean(presidentName || presidentPhone || presidentEmail);
-                const hasSg = Boolean(sgName || sgPhone || sgEmail);
-                const hasMemberContact = Boolean(memberPhone || memberEmail);
-
-                return (
-                  <div key={dist.id} className="col-md-6 col-lg-4">
-                    <div
-                      className="card h-100 border-0 shadow-sm p-4 d-flex flex-column justify-content-between"
-                      style={{ borderRadius: '14px', background: '#fff' }}
-                    >
-                      <div>
-                        {/* Card Header */}
-                        <div className="d-flex align-items-center mb-3 pb-3 border-bottom">
-                          <div
-                            className="d-flex align-items-center justify-content-center text-primary bg-primary-soft me-3 flex-shrink-0"
-                            style={{ width: '44px', height: '44px', borderRadius: '10px' }}
-                          >
-                            <i className="fas fa-map-marker-alt text-lg"></i>
-                          </div>
-                          <div style={{ minWidth: 0 }}>
-                            <h2 className="h5 fw-bold mb-0 text-dark">{dist.district}</h2>
-                            <span className="text-muted small">
-                              DPSCO Member · {dist.province}
-                            </span>
-                          </div>
+              {currentDistricts.map((dist) => (
+                <div key={dist.id} className="col-lg-6">
+                  <div
+                    className="card h-100 border-0 shadow-sm p-3 p-sm-4 d-flex flex-column"
+                    style={{ borderRadius: '14px', background: '#fff' }}
+                  >
+                    {/* Card Header */}
+                    <div className="d-flex align-items-center justify-content-between gap-2 mb-3">
+                      <div className="d-flex align-items-center gap-3" style={{ minWidth: 0 }}>
+                        <div
+                          className="d-flex align-items-center justify-content-center text-white flex-shrink-0"
+                          style={{
+                            width: '42px',
+                            height: '42px',
+                            borderRadius: '10px',
+                            background:
+                              'linear-gradient(135deg, var(--dark-blue) 0%, var(--primary-blue) 100%)',
+                          }}
+                        >
+                          <i className="fas fa-map-marker-alt" />
                         </div>
-
-                        <div className="d-flex flex-column gap-3">
-                          {/* President */}
-                          {hasPresident && (
-                            <div
-                              className="p-3 rounded-3"
-                              style={{ background: '#F8FAFC', border: '1px solid #E2E8F0' }}
-                            >
-                              <span
-                                className="d-block text-uppercase fw-bold text-primary mb-1"
-                                style={{ fontSize: '0.7rem', letterSpacing: '0.5px' }}
-                              >
-                                <i className="fas fa-user-tie me-1"></i> President
-                              </span>
-                              {presidentName && (
-                                <div
-                                  className="fw-semibold text-dark small mb-1"
-                                  style={{ overflowWrap: 'anywhere' }}
-                                >
-                                  {presidentName}
-                                </div>
-                              )}
-                              {presidentPhone && (
-                                <div className="small text-muted mb-1">
-                                  <i className="fas fa-phone me-2 text-muted"></i>
-                                  <a
-                                    href={`tel:${presidentPhone}`}
-                                    className="text-decoration-none text-dark"
-                                  >
-                                    {presidentPhone}
-                                  </a>
-                                </div>
-                              )}
-                              {presidentEmail && (
-                                <div
-                                  className="small text-muted"
-                                  style={{ overflowWrap: 'anywhere' }}
-                                >
-                                  <i className="fas fa-envelope me-2 text-muted"></i>
-                                  <a
-                                    href={`mailto:${presidentEmail}`}
-                                    className="text-decoration-none"
-                                  >
-                                    {presidentEmail}
-                                  </a>
-                                </div>
-                              )}
-                            </div>
-                          )}
-
-                          {/* Secretary General (SG) */}
-                          {hasSg && (
-                            <div
-                              className="p-3 rounded-3"
-                              style={{ background: '#F8FAFC', border: '1px solid #E2E8F0' }}
-                            >
-                              <span
-                                className="d-block text-uppercase fw-bold text-primary mb-1"
-                                style={{ fontSize: '0.7rem', letterSpacing: '0.5px' }}
-                              >
-                                <i className="fas fa-user-shield me-1"></i> Secretary General (SG)
-                              </span>
-                              {sgName && (
-                                <div
-                                  className="fw-semibold text-dark small mb-1"
-                                  style={{ overflowWrap: 'anywhere' }}
-                                >
-                                  {sgName}
-                                </div>
-                              )}
-                              {sgPhone && (
-                                <div className="small text-muted mb-1">
-                                  <i className="fas fa-phone me-2 text-muted"></i>
-                                  <a
-                                    href={`tel:${sgPhone}`}
-                                    className="text-decoration-none text-dark"
-                                  >
-                                    {sgPhone}
-                                  </a>
-                                </div>
-                              )}
-                              {sgEmail && (
-                                <div
-                                  className="small text-muted"
-                                  style={{ overflowWrap: 'anywhere' }}
-                                >
-                                  <i className="fas fa-envelope me-2 text-muted"></i>
-                                  <a href={`mailto:${sgEmail}`} className="text-decoration-none">
-                                    {sgEmail}
-                                  </a>
-                                </div>
-                              )}
-                            </div>
-                          )}
-
-                          {/* Member Office / General Contact */}
-                          {hasMemberContact && (
-                            <div className="pt-1">
-                              <span
-                                className="d-block text-uppercase fw-bold text-muted mb-2"
-                                style={{ fontSize: '0.7rem', letterSpacing: '0.5px' }}
-                              >
-                                Member Contact
-                              </span>
-                              {memberPhone && (
-                                <p className="mb-1 text-dark small">
-                                  <i className="fas fa-phone text-primary me-2"></i>
-                                  <a
-                                    href={`tel:${memberPhone}`}
-                                    className="text-decoration-none text-dark"
-                                  >
-                                    {memberPhone}
-                                  </a>
-                                </p>
-                              )}
-                              {memberEmail && (
-                                <p
-                                  className="mb-0 text-dark small"
-                                  style={{ overflowWrap: 'anywhere' }}
-                                >
-                                  <i className="fas fa-envelope text-primary me-2"></i>
-                                  <a
-                                    href={`mailto:${memberEmail}`}
-                                    className="text-decoration-none"
-                                  >
-                                    {memberEmail}
-                                  </a>
-                                </p>
-                              )}
-                            </div>
-                          )}
+                        <div style={{ minWidth: 0 }}>
+                          <h2 className="h5 fw-bold mb-0 text-dark text-truncate">
+                            {dist.district}
+                          </h2>
+                          <span className="text-muted small">{dist.province}</span>
                         </div>
                       </div>
-
-                      {/* Website Link (for members that have one) */}
-                      {websiteHref && (
-                        <div className="mt-4 pt-3 border-top">
-                          <a
-                            href={websiteHref}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="btn btn-sm btn-outline-primary w-100 rounded-pill fw-semibold"
-                          >
-                            Visit Website <i className="fas fa-external-link-alt ms-1 text-xs"></i>
-                          </a>
-                        </div>
-                      )}
+                      <span className="badge bg-primary-soft text-primary rounded-pill flex-shrink-0">
+                        DPSCO
+                      </span>
                     </div>
+
+                    <MemberDirectoryCardContacts
+                      president={{
+                        name: dist.presidentName || dist.coordinator,
+                        phone: dist.presidentPhone,
+                        email: dist.presidentEmail,
+                      }}
+                      sg={{
+                        name: dist.sgName,
+                        phone: dist.sgPhone,
+                        email: dist.sgEmail,
+                      }}
+                      memberPhone={dist.phone}
+                      memberEmail={dist.email}
+                      website={dist.website}
+                    />
                   </div>
-                );
-              })}
+                </div>
+              ))}
             </div>
           )}
         </div>

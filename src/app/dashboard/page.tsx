@@ -688,16 +688,34 @@ export default function DashboardPage() {
   });
 
   // Members State
+  const emptyAssocForm = {
+    name: '',
+    acronym: '',
+    desc: '',
+    activities: [] as string[],
+    icon: 'fa-users',
+    order: 0,
+    active: true,
+    phone: '',
+    email: '',
+    presidentName: '',
+    presidentPhone: '',
+    presidentEmail: '',
+    sgName: '',
+    sgPhone: '',
+    sgEmail: '',
+    website: '',
+  };
   const [assocFormOpen, setAssocFormOpen] = useState(false);
   const [editingAssocId, setEditingAssocId] = useState<string | null>(null);
-  const [assocForm, setAssocForm] = useState({ name: '', acronym: '', desc: '', activities: [] as string[], icon: 'fa-users', order: 0, active: true });
+  const [assocForm, setAssocForm] = useState(emptyAssocForm);
 
   const handleAssocSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     if (editingAssocId) await updateNpcAssociation({ id: editingAssocId, ...assocForm });
     else await addNpcAssociation(assocForm);
     setAssocFormOpen(false); setEditingAssocId(null);
-    setAssocForm({ name: '', acronym: '', desc: '', activities: [], icon: 'fa-users', order: 0, active: true });
+    setAssocForm(emptyAssocForm);
   };
 
   const [clubFormOpen, setClubFormOpen] = useState(false);
@@ -5332,35 +5350,154 @@ uploadMediaFile={uploadMediaFile}
 
               {/* Associations */}
               <div className="mb-5">
-                <div className="d-flex justify-content-between align-items-center mb-3">
+                <div className="d-flex justify-content-between align-items-center mb-3 flex-wrap gap-2">
                   <h3 className="h5 fw-bold mb-0">National Associations</h3>
-                  <button onClick={() => { setEditingAssocId(null); setAssocFormOpen(!assocFormOpen); }} hidden={!canManageMembers} className="btn btn-primary btn-sm fw-bold px-4">
+                  <button
+                    onClick={() => {
+                      if (assocFormOpen) {
+                        setAssocFormOpen(false);
+                        setEditingAssocId(null);
+                        setAssocForm(emptyAssocForm);
+                      } else {
+                        setEditingAssocId(null);
+                        setAssocForm(emptyAssocForm);
+                        setAssocFormOpen(true);
+                      }
+                    }}
+                    hidden={!canManageMembers}
+                    className="btn btn-primary btn-sm fw-bold px-4"
+                  >
                     <i className="fas fa-plus me-2"></i> {assocFormOpen ? 'Close Form' : 'New Association'}
                   </button>
                 </div>
                 {assocFormOpen && (
                   <form onSubmit={handleAssocSubmit} className="custom-card p-4 mb-4 row g-3 bg-light border">
-                    <div className="col-md-6"><label className="form-label small fw-bold">Name</label><input type="text" className="form-control" required value={assocForm.name} onChange={e => setAssocForm({ ...assocForm, name: e.target.value })} /></div>
-                    <div className="col-md-3"><label className="form-label small fw-bold">Acronym</label><input type="text" className="form-control" required value={assocForm.acronym} onChange={e => setAssocForm({ ...assocForm, acronym: e.target.value })} /></div>
-                    <div className="col-md-3"><label className="form-label small fw-bold">Icon (fa-class)</label><input type="text" className="form-control" required value={assocForm.icon} onChange={e => setAssocForm({ ...assocForm, icon: e.target.value })} /></div>
+                    <div className="col-md-5"><label className="form-label small fw-bold">Name</label><input type="text" className="form-control" required value={assocForm.name} onChange={e => setAssocForm({ ...assocForm, name: e.target.value })} /></div>
+                    <div className="col-md-2"><label className="form-label small fw-bold">Acronym</label><input type="text" className="form-control" required value={assocForm.acronym} onChange={e => setAssocForm({ ...assocForm, acronym: e.target.value })} /></div>
+                    <div className="col-md-2"><label className="form-label small fw-bold">Icon (fa-class)</label><input type="text" className="form-control" required value={assocForm.icon} onChange={e => setAssocForm({ ...assocForm, icon: e.target.value })} /></div>
+                    <div className="col-md-3"><label className="form-label small fw-bold">Website Link (Optional)</label><input type="url" className="form-control" placeholder="https://example.org" value={assocForm.website} onChange={e => setAssocForm({ ...assocForm, website: e.target.value })} /></div>
                     <div className="col-12"><label className="form-label small fw-bold">Description</label><textarea className="form-control" required value={assocForm.desc} onChange={e => setAssocForm({ ...assocForm, desc: e.target.value })} rows={3}></textarea></div>
                     <div className="col-12"><label className="form-label small fw-bold">Activities (comma separated)</label><input type="text" className="form-control" value={assocForm.activities.join(', ')} onChange={e => setAssocForm({ ...assocForm, activities: e.target.value.split(',').map(s=>s.trim()) })} /></div>
+
+                    <div className="col-12 pt-2 border-top">
+                      <span className="small fw-bold text-primary text-uppercase">President Details</span>
+                    </div>
+                    <div className="col-md-4"><label className="form-label small fw-bold">President Name</label><input type="text" className="form-control" value={assocForm.presidentName} onChange={e => setAssocForm({ ...assocForm, presidentName: e.target.value })} /></div>
+                    <div className="col-md-4"><label className="form-label small fw-bold">President Phone</label><input type="text" className="form-control" value={assocForm.presidentPhone} onChange={e => setAssocForm({ ...assocForm, presidentPhone: e.target.value })} /></div>
+                    <div className="col-md-4"><label className="form-label small fw-bold">President Email</label><input type="email" className="form-control" value={assocForm.presidentEmail} onChange={e => setAssocForm({ ...assocForm, presidentEmail: e.target.value })} /></div>
+
+                    <div className="col-12 pt-2 border-top">
+                      <span className="small fw-bold text-primary text-uppercase">Secretary General (SG) Details</span>
+                    </div>
+                    <div className="col-md-4"><label className="form-label small fw-bold">SG Name</label><input type="text" className="form-control" value={assocForm.sgName} onChange={e => setAssocForm({ ...assocForm, sgName: e.target.value })} /></div>
+                    <div className="col-md-4"><label className="form-label small fw-bold">SG Phone</label><input type="text" className="form-control" value={assocForm.sgPhone} onChange={e => setAssocForm({ ...assocForm, sgPhone: e.target.value })} /></div>
+                    <div className="col-md-4"><label className="form-label small fw-bold">SG Email</label><input type="email" className="form-control" value={assocForm.sgEmail} onChange={e => setAssocForm({ ...assocForm, sgEmail: e.target.value })} /></div>
+
+                    <div className="col-12 pt-2 border-top">
+                      <span className="small fw-bold text-muted text-uppercase">Member General Contact</span>
+                    </div>
+                    <div className="col-md-6"><label className="form-label small fw-bold">Member Phone</label><input type="text" className="form-control" value={assocForm.phone} onChange={e => setAssocForm({ ...assocForm, phone: e.target.value })} /></div>
+                    <div className="col-md-6"><label className="form-label small fw-bold">Member Email</label><input type="email" className="form-control" value={assocForm.email} onChange={e => setAssocForm({ ...assocForm, email: e.target.value })} /></div>
+
                     <div className="col-12"><button type="submit" className="btn btn-primary btn-sm px-4">Save Association</button></div>
                   </form>
                 )}
-                <div className="table-responsive bg-white rounded shadow-sm border"><table className="table table-hover align-middle mb-0"><thead className="table-light"><tr><th>Icon</th><th>Name</th><th>Acronym</th><th>Actions</th></tr></thead><tbody>
-                  {paginate(npcAssociations, currentPage.associations, pageSizes.associations).map(p => (
-                    <tr key={p.id}>
-                      <td><i className={`fas ${p.icon} text-primary`}></i></td>
-                      <td className="fw-bold">{p.name}</td>
-                      <td>{p.acronym}</td>
-                      <td>
-                        <button onClick={() => { setAssocForm(p); setEditingAssocId(p.id); setAssocFormOpen(true); }} className="btn btn-sm btn-outline-primary py-0 px-2 me-2" title="Edit association" hidden={!canManageMembers}><i className="fas fa-pen" /></button>
-                        <button onClick={() => { if(confirm('Delete?')) deleteNpcAssociation(p.id); }} className="btn btn-sm btn-outline-danger py-0 px-2" title="Delete association" hidden={!canDeleteMembers}><i className="fas fa-trash" /></button>
-                      </td>
-                    </tr>
-                  ))}
-                </tbody></table></div>
+                <div className="table-responsive bg-white rounded shadow-sm border" style={{ overflowX: 'auto' }}>
+                  <table className="table table-hover align-middle mb-0" style={{ minWidth: '820px' }}>
+                    <thead className="table-light">
+                      <tr>
+                        <th>Association</th>
+                        <th>President</th>
+                        <th>Secretary General (SG)</th>
+                        <th>Member Contact</th>
+                        <th>Website</th>
+                        <th>Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {paginate(npcAssociations, currentPage.associations, pageSizes.associations).map(p => (
+                        <tr key={p.id}>
+                          <td>
+                            <div className="d-flex align-items-center gap-2">
+                              <i className={`fas ${p.icon} text-primary`}></i>
+                              <div>
+                                <div className="fw-bold text-dark">{p.name}</div>
+                                <span className="badge bg-primary-soft text-primary">{p.acronym}</span>
+                              </div>
+                            </div>
+                          </td>
+                          <td className="small">
+                            <div className="fw-semibold text-dark">{p.presidentName || '—'}</div>
+                            {p.presidentPhone && <div className="text-muted">{p.presidentPhone}</div>}
+                            {p.presidentEmail && <div className="text-muted">{p.presidentEmail}</div>}
+                          </td>
+                          <td className="small">
+                            <div className="fw-semibold text-dark">{p.sgName || '—'}</div>
+                            {p.sgPhone && <div className="text-muted">{p.sgPhone}</div>}
+                            {p.sgEmail && <div className="text-muted">{p.sgEmail}</div>}
+                          </td>
+                          <td className="small">
+                            <div>{p.phone || '—'}</div>
+                            <div className="text-muted">{p.email || '—'}</div>
+                          </td>
+                          <td className="small">
+                            {p.website ? (
+                              <a
+                                href={p.website.startsWith('http://') || p.website.startsWith('https://') ? p.website : `https://${p.website}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="text-primary text-decoration-none"
+                              >
+                                <i className="fas fa-external-link-alt me-1" /> Link
+                              </a>
+                            ) : (
+                              <span className="text-muted">—</span>
+                            )}
+                          </td>
+                          <td style={{ whiteSpace: 'nowrap' }}>
+                            <button
+                              onClick={() => {
+                                setAssocForm({
+                                  name: p.name,
+                                  acronym: p.acronym,
+                                  desc: p.desc,
+                                  activities: p.activities || [],
+                                  icon: p.icon,
+                                  order: p.order,
+                                  active: p.active,
+                                  phone: p.phone || '',
+                                  email: p.email || '',
+                                  presidentName: p.presidentName || '',
+                                  presidentPhone: p.presidentPhone || '',
+                                  presidentEmail: p.presidentEmail || '',
+                                  sgName: p.sgName || '',
+                                  sgPhone: p.sgPhone || '',
+                                  sgEmail: p.sgEmail || '',
+                                  website: p.website || '',
+                                });
+                                setEditingAssocId(p.id);
+                                setAssocFormOpen(true);
+                              }}
+                              className="btn btn-sm btn-outline-primary py-0 px-2 me-2"
+                              title="Edit association"
+                              hidden={!canManageMembers}
+                            >
+                              <i className="fas fa-pen" />
+                            </button>
+                            <button
+                              onClick={() => { if(confirm('Delete?')) deleteNpcAssociation(p.id); }}
+                              className="btn btn-sm btn-outline-danger py-0 px-2"
+                              title="Delete association"
+                              hidden={!canDeleteMembers}
+                            >
+                              <i className="fas fa-trash" />
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
                 {npcAssociations.length > 0 && (
                   <PaginationComponent 
                     currentPage={currentPage.associations} 
