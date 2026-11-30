@@ -38,7 +38,7 @@ export default function NpcAssociationsPage() {
             </ol>
           </nav>
           <h1 className="page-title mb-2" data-aos="fade-up" data-aos-delay="50">
-            NPC Associations
+            National SportAssociations
           </h1>
           <p className="page-subtitle" data-aos="fade-up" data-aos-delay="100">
             Dedicated sports associations driving athletic excellence and inclusion in Rwanda.
@@ -127,34 +127,7 @@ export default function NpcAssociationsPage() {
             </div>
           )}
 
-          {/* Member Clubs Section */}
-          <div className="mt-5" data-aos="fade-up">
-            <h3 className="h4 fw-bold mb-4 text-dark border-bottom pb-2">Member Clubs & Founder Teams</h3>
-            {filteredClubs.length === 0 ? (
-              <p className="text-muted">No matching member clubs found. Try another search.</p>
-            ) : (
-            <div className="row g-3">
-              {filteredClubs.map((club, idx) => (
-                <div key={idx} className="col-sm-6 col-md-4">
-                  <div className="card club-directory-card border-0 shadow-xs p-3 h-100 d-flex flex-row align-items-center" style={{ borderRadius: '12px', background: '#fff' }}>
-                    <div
-                      className="d-flex align-items-center justify-content-center text-primary bg-primary-soft me-3"
-                      style={{ width: '40px', height: '40px', borderRadius: '8px' }}
-                    >
-                      <i className="fas fa-users-cog"></i>
-                    </div>
-                    <div>
-                      <h4 className="h6 fw-bold mb-1 text-dark">{club.name}</h4>
-                      <span className="text-muted small">
-                        <i className="fas fa-map-marker-alt me-1 text-xs text-danger"></i> {club.location}
-                      </span>
-                    </div>
-                  </div>
-                </div>
-              ))}
-            </div>
-            )}
-          </div>
+          
         </div>
       </section>
     </main>

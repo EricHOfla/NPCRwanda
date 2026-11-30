@@ -208,9 +208,9 @@ export const Header: React.FC = () => {
                 </Link>
                 <ul className="dropdown-menu" aria-labelledby="membersPartnersMenu">
                   <li><Link href="/partners" className="dropdown-item" onClick={closeMobileMenu}><i className="fas fa-handshake me-2" aria-hidden="true"></i>Partners</Link></li>
-                  <li><Link href="/members/associations" className="dropdown-item" onClick={closeMobileMenu}><i className="fas fa-people-group me-2" aria-hidden="true"></i>NPC Associations</Link></li>
-                  <li><Link href="/members/federations" className="dropdown-item" onClick={closeMobileMenu}><i className="fas fa-flag me-2" aria-hidden="true"></i>NPC Federations</Link></li>
-                  <li><Link href="/members/dpsco" className="dropdown-item" onClick={closeMobileMenu}><i className="fas fa-address-card me-2" aria-hidden="true"></i>DPSCO Contacts</Link></li>
+                  <li><Link href="/members/associations" className="dropdown-item" onClick={closeMobileMenu}><i className="fas fa-people-group me-2" aria-hidden="true"></i>National Associations</Link></li>
+                  {/* <li><Link href="/members/federations" className="dropdown-item" onClick={closeMobileMenu}><i className="fas fa-flag me-2" aria-hidden="true"></i>NPC Federations</Link></li> */}
+                  <li><Link href="/members/dpsco" className="dropdown-item" onClick={closeMobileMenu}><i className="fas fa-address-card me-2" aria-hidden="true"></i>Club Members</Link></li>
                 </ul>
               </li>
 

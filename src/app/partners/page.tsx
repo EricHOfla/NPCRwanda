@@ -35,10 +35,10 @@ export default function PartnersPage() {
     p => p.category === 'Government Sector'
   );
   const intPartners = activePartners.filter(
-    p => p.category === 'International Sports Bodies'
+    p => p.category === 'National and International Sports Bodies'
   );
   const ngoPartners = activePartners.filter(
-    p => p.category === 'Other Non-Governmental Organizations'
+    p => p.category === 'Institution Partners'
   );
 
   return (
@@ -101,7 +101,7 @@ export default function PartnersPage() {
           {intPartners.length > 0 && (
             <div className="mb-5" data-aos="fade-up">
               <h2 className="h4 fw-bold border-bottom pb-2 mb-4 text-dark" style={{ borderBottomWidth: '2px !important', borderColor: 'var(--primary-blue) !important' }}>
-                <i className="fas fa-globe text-primary me-2"></i> International Sports Bodies
+                <i className="fas fa-globe text-primary me-2"></i> National and International Sports Bodies
               </h2>
               <div className="row g-4">
                 {intPartners.map(p => (
@@ -127,7 +127,7 @@ export default function PartnersPage() {
           {ngoPartners.length > 0 && (
             <div className="mb-4" data-aos="fade-up">
               <h2 className="h4 fw-bold border-bottom pb-2 mb-4 text-dark" style={{ borderBottomWidth: '2px !important', borderColor: 'var(--primary-blue) !important' }}>
-                <i className="fas fa-handshake text-primary me-2"></i> Non-Governmental Organizations
+                <i className="fas fa-handshake text-primary me-2"></i> Institution Partners
               </h2>
               <div className="row g-4">
                 {ngoPartners.map(p => (
