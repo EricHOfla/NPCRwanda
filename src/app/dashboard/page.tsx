@@ -5307,7 +5307,7 @@ uploadMediaFile={uploadMediaFile}
               <div className="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
                 <div>
                   <h2 className="h3 fw-bold text-dark mb-1">Members Directory</h2>
-                  <p className="text-muted mb-0 small">Manage National sport Associations and DPSCO Contacts.</p>
+                  <p className="text-muted mb-0 small">Manage National sport Associations and DPSCO member.</p>
                 </div>
               </div>
 
@@ -5404,7 +5404,7 @@ uploadMediaFile={uploadMediaFile}
               {/* DPSCO Contacts */}
               <div className="mb-5">
                 <div className="d-flex justify-content-between align-items-center mb-3">
-                  <h3 className="h5 fw-bold mb-0">DPSCO Contacts</h3>
+                  <h3 className="h5 fw-bold mb-0">DPSCO Member</h3>
                   <button onClick={() => { setEditingDpscoId(null); setDpscoFormOpen(!dpscoFormOpen); }} hidden={!canManageMembers} className="btn btn-primary btn-sm fw-bold px-4">
                     <i className="fas fa-plus me-2"></i> {dpscoFormOpen ? 'Close Form' : 'New DPSCO Contact'}
                   </button>

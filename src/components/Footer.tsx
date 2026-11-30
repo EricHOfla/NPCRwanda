@@ -120,8 +120,8 @@ export const Footer: React.FC = () => {
             <ul className="list-unstyled small">
               <li className="mb-2"><Link className="footer-link" href="/partners">Partners</Link></li>
               <li className="mb-2"><Link className="footer-link" href="/members/associations">National Associations</Link></li>
-              <li className="mb-2"><Link className="footer-link" href="/members/federations">NPC Federations</Link></li>
-              <li className="mb-2"><Link className="footer-link" href="/members/dpsco">DPSCO Contacts</Link></li>
+              {/* <li className="mb-2"><Link className="footer-link" href="/members/federations">NPC Federations</Link></li> */}
+              <li className="mb-2"><Link className="footer-link" href="/members/dpsco">DPSCO Members</Link></li>
               <li className="mb-2"><Link className="footer-link" href="/governance">Governance &amp; Transparency</Link></li>
               <li className="mb-2"><Link className="footer-link" href="/governance#reports">Reports &amp; Policies</Link></li>
             </ul>
