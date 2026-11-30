@@ -119,7 +119,7 @@ export default function HomeClient({ initialData }: HomeClientProps) {
   const hasClubsCount = hasMetricValue(clubsCount);
 
   return (
-    <main id="main-content">
+    <div id="main-content">
 
       {/* -----------------------------------------------------------
           1. LIVE INSTITUTIONAL BULLETIN TICKER (FROM DATABASE)
@@ -868,7 +868,7 @@ export default function HomeClient({ initialData }: HomeClientProps) {
                             <h4 className="pro-ngo-fixture-title">{displayEvent.title}</h4>
                             <span className="pro-ngo-fixture-venue">
                               <i className="fas fa-location-dot me-1 text-warning" aria-hidden="true" />
-                              {displayEvent.location} â€¢ {displayEvent.category}
+                              {displayEvent.location} • {displayEvent.category}
                             </span>
                           </div>
                         </Link>
@@ -1239,6 +1239,6 @@ export default function HomeClient({ initialData }: HomeClientProps) {
         </section>
       )}
 
-    </main>
+    </div>
   );
 }

@@ -1,10 +1,7 @@
 import type { Metadata } from 'next';
 import HomeClient from '@/components/HomeClient';
 import {
-  SITE_CONFIG,
   GLOBAL_KEYWORDS,
-  getOrganizationJsonLd,
-  getWebSiteJsonLd,
 } from '@/lib/seo';
 import { getHomeSSRData, type SSRHomeData } from '@/lib/serverData';
 
@@ -72,9 +69,6 @@ export const metadata: Metadata = {
 };
 
 export default async function HomePage() {
-  const organizationSchema = getOrganizationJsonLd();
-  const websiteSchema = getWebSiteJsonLd();
-
   // Fetch data server-side so Googlebot sees real content in the initial HTML
   let ssrData: SSRHomeData | null = null;
   try {
@@ -84,17 +78,5 @@ export default async function HomePage() {
     console.error('[HomePage SSR] Failed to fetch server data:', err);
   }
 
-  return (
-    <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
-      />
-      <HomeClient initialData={ssrData} />
-    </>
-  );
+  return <HomeClient initialData={ssrData} />;
 }

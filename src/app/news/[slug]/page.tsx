@@ -126,7 +126,7 @@ export default async function ArticleDetailPage({
   const shareUrl = `${SITE_CONFIG.siteUrl}/news/${encodeURIComponent(article.slug)}`;
 
   return (
-    <main id="main-content">
+    <div id="main-content">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }}
@@ -229,6 +229,6 @@ export default async function ArticleDetailPage({
           </div>
         </div>
       </section>
-    </main>
+    </div>
   );
 }

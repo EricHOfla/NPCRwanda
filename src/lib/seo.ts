@@ -186,14 +186,6 @@ export function getWebSiteJsonLd() {
     publisher: {
       '@id': `${SITE_CONFIG.siteUrl}/#organization`,
     },
-    potentialAction: {
-      '@type': 'SearchAction',
-      target: {
-        '@type': 'EntryPoint',
-        urlTemplate: `${SITE_CONFIG.siteUrl}/search?q={search_term_string}`,
-      },
-      'query-input': 'required name=search_term_string',
-    },
     inLanguage: ['en-RW', 'rw-RW', 'fr-RW'],
   };
 }
