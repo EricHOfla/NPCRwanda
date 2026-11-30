@@ -110,8 +110,8 @@ export default function DpscoContactsPage() {
                         <i className="fas fa-map-marker-alt text-lg"></i>
                       </div>
                       <div>
-                        <h2 className="h5 fw-bold mb-0 text-dark">{dist.district} District</h2>
-                        <span className="text-muted small">DPSCO Coordinator</span>
+                        <h2 className="h5 fw-bold mb-0 text-dark">{dist.district} </h2>
+                        <span className="text-muted small">DPSCO Coordination</span>
                       </div>
                     </div>
                     
