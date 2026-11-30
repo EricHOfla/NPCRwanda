@@ -1,4 +1,4 @@
-﻿'use client';
+'use client';
 
 import React from 'react';
 import Link from 'next/link';
@@ -24,6 +24,7 @@ export default function HomeClient({ initialData }: HomeClientProps) {
     governanceDocs,
     governancePolicies,
     npcClubs: liveNpcClubs,
+    npcAssociations: liveNpcAssociations,
     dpscoContacts: liveDpscoContacts,
     socialLinks: liveSocialLinks,
   } = useData();
@@ -35,6 +36,7 @@ export default function HomeClient({ initialData }: HomeClientProps) {
   const sports = liveSports.length > 0 ? liveSports : (initialData?.sports ?? []);
   const partners = livePartners.length > 0 ? livePartners : (initialData?.partners ?? []);
   const npcClubs = liveNpcClubs.length > 0 ? liveNpcClubs : (initialData?.npcClubs ?? []);
+  const npcAssociations = liveNpcAssociations.length > 0 ? liveNpcAssociations : (initialData?.npcAssociations ?? []);
   const dpscoContacts = liveDpscoContacts.length > 0 ? liveDpscoContacts : (initialData?.dpscoContacts ?? []);
   const socialLinks = liveSocialLinks.length > 0 ? liveSocialLinks : (initialData?.socialLinks ?? []);
 
@@ -113,10 +115,12 @@ export default function HomeClient({ initialData }: HomeClientProps) {
   const athletesCount = String(athletes.length);
   const disciplinesCount = String(sports.length);
   const clubsCount = String(npcClubs.filter(club => club.active).length);
+  const organisationsCount = String(npcAssociations.filter(assoc => assoc.active).length);
   const hasMetricValue = (value: string) => value.trim() !== '' && !/^0+(?:\.0+)?\+?$/.test(value.trim());
   const hasAthletesCount = hasMetricValue(athletesCount);
   const hasDisciplinesCount = hasMetricValue(disciplinesCount);
   const hasClubsCount = hasMetricValue(clubsCount);
+  const hasOrganisationsCount = hasMetricValue(organisationsCount);
 
   return (
     <div id="main-content">
@@ -198,6 +202,8 @@ export default function HomeClient({ initialData }: HomeClientProps) {
 
               {/* Dynamic Database Metrics */}
               <div className="pro-ngo-hero__kpis">
+
+                
               
                {hasDisciplinesCount && (
                   <div className="pro-ngo-hero__kpi-card">
@@ -227,6 +233,12 @@ export default function HomeClient({ initialData }: HomeClientProps) {
                     <div className="pro-ngo-hero__kpi-num">{athletesCount}</div>
                     <div className="pro-ngo-hero__kpi-label">{t('phrase.Registered Athletes')}</div>
                   </div>
+                )}
+                {hasOrganisationsCount && (
+                  <Link href="/members/associations" className="pro-ngo-hero__kpi-card text-decoration-none d-block">
+                    <div className="pro-ngo-hero__kpi-num">{organisationsCount}</div>
+                    <div className="pro-ngo-hero__kpi-label">{t('phrase.National Sport Organisations')}</div>
+                  </Link>
                 )}
               </div> 
                 

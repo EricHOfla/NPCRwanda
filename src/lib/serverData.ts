@@ -83,6 +83,12 @@ export interface SSRHomeData {
     order: number;
     active: boolean;
   }>;
+  npcAssociations: Array<{
+    id: string;
+    name: string;
+    acronym: string;
+    active: boolean;
+  }>;
   siteContentMap: Record<string, string>;
   socialLinks: Array<{
     id: string;
@@ -108,6 +114,7 @@ export async function getHomeSSRData(): Promise<SSRHomeData> {
     partnersRaw,
     dpscoRaw,
     clubsRaw,
+    associationsRaw,
     siteContentRaw,
     socialLinksRaw,
   ] = await Promise.all([
@@ -137,6 +144,10 @@ export async function getHomeSSRData(): Promise<SSRHomeData> {
       where: { active: true },
     }),
     prisma.npcClub.findMany({
+      where: { active: true },
+      orderBy: { order: 'asc' },
+    }),
+    prisma.npcAssociation.findMany({
       where: { active: true },
       orderBy: { order: 'asc' },
     }),
@@ -232,6 +243,12 @@ export async function getHomeSSRData(): Promise<SSRHomeData> {
       location: c.location,
       order: c.order,
       active: c.active,
+    })),
+    npcAssociations: associationsRaw.map((a) => ({
+      id: a.id,
+      name: a.name,
+      acronym: a.acronym,
+      active: a.active,
     })),
     siteContentMap,
     socialLinks: socialLinksRaw.map((s) => ({
