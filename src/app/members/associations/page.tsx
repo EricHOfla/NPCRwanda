@@ -14,9 +14,16 @@ export default function NpcAssociationsPage() {
   const filteredAssociations = associations.filter(
     (a) =>
       !query ||
-      [a.name, a.acronym, a.desc, ...(a.activities || [])].some((value) =>
-        value.toLowerCase().includes(query)
-      )
+      [
+        a.name,
+        a.acronym,
+        a.desc,
+        a.presidentName || '',
+        a.sgName || '',
+        a.email || '',
+        a.phone || '',
+        ...(a.activities || []),
+      ].some((value) => value.toLowerCase().includes(query))
   );
   const filteredClubs = clubs.filter(
     (c) =>

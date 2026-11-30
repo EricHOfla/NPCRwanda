@@ -95,80 +95,75 @@ export default function MemberDirectoryCardContacts({
   const cleanMemberEmail = memberEmail?.trim() || '';
   const websiteHref = normalizeWebsiteUrl(website);
 
-  const hasLeadership =
-    Boolean(president.name?.trim() || president.phone?.trim() || president.email?.trim()) ||
-    Boolean(sg.name?.trim() || sg.phone?.trim() || sg.email?.trim());
-
-  const hasFooter = Boolean(cleanMemberPhone || cleanMemberEmail || websiteHref);
-
   return (
     <div className="d-flex flex-column gap-2 mt-auto">
-      {hasLeadership && (
-        <div
-          className="rounded-3 p-2 p-sm-3"
-          style={{ background: '#F8FAFC', border: '1px solid #E2E8F0' }}
-        >
-          <div className="row g-2 g-sm-3">
-            <div className="col-12 col-sm-6">
-              <LeadershipColumn roleLabel="President" person={president} />
-            </div>
-            <div className="col-12 col-sm-6 member-sg-col pt-2 pt-sm-0">
-              <style jsx>{`
+      <div
+        className="rounded-3 p-2 p-sm-3"
+        style={{ background: '#F8FAFC', border: '1px solid #E2E8F0' }}
+      >
+        <div className="row g-2 g-sm-3">
+          <div className="col-12 col-sm-6">
+            <LeadershipColumn roleLabel="President" person={president} />
+          </div>
+          <div className="col-12 col-sm-6 member-sg-col pt-2 pt-sm-0">
+            <style jsx>{`
+              .member-sg-col {
+                border-top: 1px solid #e2e8f0;
+              }
+              @media (min-width: 576px) {
                 .member-sg-col {
-                  border-top: 1px solid #e2e8f0;
+                  border-top: none;
+                  border-left: 1px solid #e2e8f0;
+                  padding-left: 0.75rem;
                 }
-                @media (min-width: 576px) {
-                  .member-sg-col {
-                    border-top: none;
-                    border-left: 1px solid #e2e8f0;
-                    padding-left: 0.75rem;
-                  }
-                }
-              `}</style>
-              <LeadershipColumn roleLabel="Secretary General (SG)" person={sg} />
-            </div>
+              }
+            `}</style>
+            <LeadershipColumn roleLabel="Secretary General (SG)" person={sg} />
           </div>
         </div>
-      )}
+      </div>
 
-      {hasFooter && (
-        <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-2 border-top">
-          <div className="d-flex flex-wrap align-items-center gap-3" style={{ minWidth: 0 }}>
-            {cleanMemberPhone && (
-              <a
-                href={`tel:${cleanMemberPhone}`}
-                className="text-decoration-none text-dark d-inline-flex align-items-center gap-1"
-                style={{ fontSize: '0.79rem', fontWeight: 500 }}
-              >
-                <i className="fas fa-phone text-primary" style={{ fontSize: '0.72rem' }} />
-                <span>{cleanMemberPhone}</span>
-              </a>
-            )}
-            {cleanMemberEmail && (
-              <a
-                href={`mailto:${cleanMemberEmail}`}
-                className="text-decoration-none text-primary d-inline-flex align-items-center gap-1"
-                style={{ fontSize: '0.79rem', fontWeight: 500, overflowWrap: 'anywhere' }}
-              >
-                <i className="fas fa-envelope text-primary" style={{ fontSize: '0.72rem' }} />
-                <span style={{ overflowWrap: 'anywhere' }}>{cleanMemberEmail}</span>
-              </a>
-            )}
-          </div>
-
-          {websiteHref && (
+      <div className="d-flex flex-wrap align-items-center justify-content-between gap-2 pt-2 border-top">
+        <div className="d-flex flex-wrap align-items-center gap-3" style={{ minWidth: 0 }}>
+          {cleanMemberPhone && (
             <a
-              href={websiteHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="btn btn-sm btn-outline-primary rounded-pill px-3 py-1 fw-semibold ms-auto"
-              style={{ fontSize: '0.76rem', whiteSpace: 'nowrap' }}
+              href={`tel:${cleanMemberPhone}`}
+              className="text-decoration-none text-dark d-inline-flex align-items-center gap-1"
+              style={{ fontSize: '0.79rem', fontWeight: 500 }}
             >
-              Website <i className="fas fa-external-link-alt ms-1" style={{ fontSize: '0.68rem' }} />
+              <i className="fas fa-phone text-primary" style={{ fontSize: '0.72rem' }} />
+              <span>{cleanMemberPhone}</span>
             </a>
           )}
+          {cleanMemberEmail && (
+            <a
+              href={`mailto:${cleanMemberEmail}`}
+              className="text-decoration-none text-primary d-inline-flex align-items-center gap-1"
+              style={{ fontSize: '0.79rem', fontWeight: 500, overflowWrap: 'anywhere' }}
+            >
+              <i className="fas fa-envelope text-primary" style={{ fontSize: '0.72rem' }} />
+              <span style={{ overflowWrap: 'anywhere' }}>{cleanMemberEmail}</span>
+            </a>
+          )}
+          {!cleanMemberPhone && !cleanMemberEmail && (
+            <span className="text-muted fst-italic" style={{ fontSize: '0.77rem' }}>
+              Contact not listed
+            </span>
+          )}
         </div>
-      )}
+
+        {websiteHref && (
+          <a
+            href={websiteHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="btn btn-sm btn-outline-primary rounded-pill px-3 py-1 fw-semibold ms-auto"
+            style={{ fontSize: '0.76rem', whiteSpace: 'nowrap' }}
+          >
+            Website <i className="fas fa-external-link-alt ms-1" style={{ fontSize: '0.68rem' }} />
+          </a>
+        )}
+      </div>
     </div>
   );
 }
