@@ -69,7 +69,7 @@ export default function DpscoContactsPage() {
             DPSCO Members
           </h1>
           <p className="page-subtitle" data-aos="fade-up" data-aos-delay="100">
-            District Para-Sports Club Organization across Rwanda. {districtCount} Club members of
+            District Para-Sports Club Organization across Rwanda. {districtCount}NPC members of
             NPC Rwanda.
           </p>
         </div>
