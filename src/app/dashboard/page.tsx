@@ -5307,7 +5307,7 @@ uploadMediaFile={uploadMediaFile}
               <div className="d-flex justify-content-between align-items-center mb-4 pb-3 border-bottom">
                 <div>
                   <h2 className="h3 fw-bold text-dark mb-1">Members Directory</h2>
-                  <p className="text-muted mb-0 small">Manage NPC Associations, Clubs, Federations, and DPSCO Contacts.</p>
+                  <p className="text-muted mb-0 small">Manage National sport Associations and DPSCO Contacts.</p>
                 </div>
               </div>
 
