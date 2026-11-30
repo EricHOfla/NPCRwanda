@@ -38,7 +38,7 @@ export default function NpcAssociationsPage() {
             </ol>
           </nav>
           <h1 className="page-title mb-2" data-aos="fade-up" data-aos-delay="50">
-            National SportAssociations
+            National Sport Associations
           </h1>
           <p className="page-subtitle" data-aos="fade-up" data-aos-delay="100">
             Dedicated sports associations driving athletic excellence and inclusion in Rwanda.
