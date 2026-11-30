@@ -212,7 +212,7 @@ export default function HomeClient({ initialData }: HomeClientProps) {
                     <div className="pro-ngo-hero__kpi-label">{t('phrase.Sport Clubs')}</div>
                   </div>
                 )}
-              </div>
+              
 
                 {hasDistrictCount && (
                   <div className="pro-ngo-hero__kpi-card">
@@ -228,7 +228,7 @@ export default function HomeClient({ initialData }: HomeClientProps) {
                     <div className="pro-ngo-hero__kpi-label">{t('phrase.Registered Athletes')}</div>
                   </div>
                 )}
-               
+              </div> 
                 
             </div>
 
