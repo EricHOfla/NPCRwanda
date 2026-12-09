@@ -1939,10 +1939,15 @@ html {
     scroll-behavior: auto;
 }
 
-*,
+*:not(.pro-ngo-bulletin__track),
 *::before,
 *::after {
     animation: none !important;
+}
+
+*,
+*::before,
+*::after {
     transition: none !important;
 }
 
@@ -1957,7 +1962,7 @@ html {
     animation: none !important;
 }
 
-*:hover {
+*:not(.pro-ngo-bulletin__track):hover {
     transform: none !important;
 }
 
