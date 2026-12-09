@@ -572,7 +572,12 @@ export default function DashboardPage() {
   // Preview metrics mirror the same live, admin-managed records used by the public homepage.
   const previewOrganisationsCount = npcAssociations.filter(item => item.active).length;
   const previewDisciplinesCount = sports.length;
-  const previewClubsCount = npcClubs.filter(item => item.active).length;
+  const previewClubsCount = new Set(
+    dpscoContacts
+      .filter(item => item.active && typeof item.district === 'string')
+      .map(item => item.district.normalize('NFKC').trim().replace(/\s+/g, ' ').toLocaleLowerCase())
+      .filter(Boolean)
+  ).size;
 
   // Today's date helpers — used as default values in add-item forms
   const todayIso = new Date().toISOString().split('T')[0]; // "YYYY-MM-DD"
@@ -3375,7 +3380,7 @@ export default function DashboardPage() {
                           </div>
                           <div className="col-md-4">
                             <div className="p-2 px-3 border rounded bg-light d-flex justify-content-between align-items-center">
-                              <span className="small fw-semibold text-dark">Sport Clubs</span>
+                              <span className="small fw-semibold text-dark">Sport Clubs (DPSCO)</span>
                               <span className="badge bg-primary">{previewClubsCount} (Live DB)</span>
                             </div>
                           </div>

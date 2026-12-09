@@ -24,7 +24,6 @@ export default function HomeClient({ initialData }: HomeClientProps) {
     siteContentList: liveSiteContentList,
     governanceDocs,
     governancePolicies,
-    npcClubs: liveNpcClubs,
     npcAssociations: liveNpcAssociations,
     dpscoContacts: liveDpscoContacts,
     socialLinks: liveSocialLinks,
@@ -36,7 +35,6 @@ export default function HomeClient({ initialData }: HomeClientProps) {
   const events = liveEvents.length > 0 ? liveEvents : (initialData?.events ?? []);
   const sports = liveSports.length > 0 ? liveSports : (initialData?.sports ?? []);
   const partners = livePartners.length > 0 ? livePartners : (initialData?.partners ?? []);
-  const npcClubs = liveNpcClubs.length > 0 ? liveNpcClubs : (initialData?.npcClubs ?? []);
   const npcAssociations = liveNpcAssociations.length > 0 ? liveNpcAssociations : (initialData?.npcAssociations ?? []);
   const dpscoContacts = liveDpscoContacts.length > 0 ? liveDpscoContacts : (initialData?.dpscoContacts ?? []);
   const socialLinks = liveSocialLinks.length > 0 ? liveSocialLinks : (initialData?.socialLinks ?? []);
@@ -104,7 +102,7 @@ export default function HomeClient({ initialData }: HomeClientProps) {
     { id: '4', platform: 'facebook', url: 'https://facebook.com/npcrwanda', icon: 'fa-facebook-f', active: true, order: 4 },
   ];
 
-  // Organisations, Disciplines, Clubs, and Districts come from live managed DB records.
+  // Organisations, Disciplines, and Sport Clubs (DPSCO) come from live managed DB records.
   // Sport Teams and Registered Athletes are configured via Admin -> Pages CMS -> Home Page.
   const activeDistricts = new Set(
     dpscoContacts
@@ -116,7 +114,7 @@ export default function HomeClient({ initialData }: HomeClientProps) {
   const hasDistrictCount = activeDistricts.size > 0;
   const athletesCount = String(athletes.length);
   const disciplinesCount = String(sports.length);
-  const clubsCount = String(npcClubs.filter(club => club.active).length);
+  const clubsCount = districtsCount;
   const organisationsCount = String(npcAssociations.filter(assoc => assoc.active).length);
   const sportTeamsCount = (siteContent['stats.sportTeams'] || '').trim();
   const registeredAthletesCount = (siteContent['stats.registeredAthletes'] || '').trim();
@@ -225,10 +223,10 @@ export default function HomeClient({ initialData }: HomeClientProps) {
                 )}
 
                 {hasClubsCount && (
-                  <div className="pro-ngo-hero__kpi-card">
+                  <Link href="/members/dpsco" className="pro-ngo-hero__kpi-card text-decoration-none d-block">
                     <div className="pro-ngo-hero__kpi-num">{clubsCount}</div>
                     <div className="pro-ngo-hero__kpi-label">{t('phrase.Sport Clubs')}</div>
-                  </div>
+                  </Link>
                 )}
               
 
