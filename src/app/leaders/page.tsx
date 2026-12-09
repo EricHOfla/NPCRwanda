@@ -100,8 +100,7 @@ export default function LeadersPage() {
           leader.name.toLowerCase().includes(query) ||
           leader.role.toLowerCase().includes(query) ||
           committee.toLowerCase().includes(query) ||
-          (leader.desc && leader.desc.toLowerCase().includes(query)) ||
-          (leader.impairment && leader.impairment.toLowerCase().includes(query));
+          (leader.desc && leader.desc.toLowerCase().includes(query));
 
         return matchesCommittee && matchesSearch;
       })
@@ -360,22 +359,6 @@ export default function LeadersPage() {
                                 <i className={`fas ${meta.icon} me-1`} aria-hidden="true" />
                                 {committee}
                               </span>
-
-                              {leader.impairment && (
-                                <span
-                                  className="badge px-3 py-1 rounded-pill fw-bold d-inline-flex align-items-center gap-1 border"
-                                  style={{
-                                    background: '#F0FDF4',
-                                    color: '#15803D',
-                                    borderColor: '#BBF7D0',
-                                    fontSize: '0.72rem',
-                                  }}
-                                  title={`Representation: ${leader.impairment}`}
-                                >
-                                  <i className="fas fa-universal-access me-1" aria-hidden="true" />
-                                  {leader.impairment} Representation
-                                </span>
-                              )}
                             </div>
 
                             {/* Avatar and Leader Info */}
