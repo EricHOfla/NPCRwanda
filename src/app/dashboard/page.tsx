@@ -2694,7 +2694,7 @@ export default function DashboardPage() {
                         } else if (target === 'npc-background') {
                           handleSectionSave(['background.pageTitle', 'background.pageIntro', 'background.foundationLabel', 'background.foundationTitle', 'background.foundationParagraph1', 'background.foundationParagraph2', 'background.corePillarsTitle', 'background.pillarsTitle', 'background.pillarsIntro', 'background.pillarTitle.1', 'background.pillarTitle.2', 'background.pillarTitle.3', 'background.pillarTitle.4', 'background.governingText', 'background.tocText', 'background.strengths', 'background.weaknesses', 'background.opportunities', 'background.threats', 'background.pillar1', 'background.pillar2', 'background.pillar3', 'background.pillar4']);
                         } else if (target === 'governance') {
-                          handleSectionSave(["governance.pageEyebrow","governance.pageIntro","governance.commitmentEyebrow","governance.approachIntro","governance.accountabilityTitle","governance.accountabilityDesc","governance.transparencyTitle","governance.transparencyDesc","governance.integrityTitle","governance.integrityDesc","governance.representationTitle","governance.representationDesc","governance.frameworkEyebrow","governance.frameworkIntro","governance.generalAssemblyDesc","governance.boardDesc","governance.secretariatDesc","governance.technicalDesc","governance.districtDesc","governance.inclusiveTitle","governance.inclusiveDesc","governance.contactDesc"]);
+                          handleSectionSave(["governance.pageEyebrow","governance.pageIntro","governance.commitmentEyebrow","governance.approachIntro","governance.accountabilityTitle","governance.accountabilityDesc","governance.transparencyTitle","governance.transparencyDesc","governance.integrityTitle","governance.integrityDesc","governance.representationTitle","governance.representationDesc","governance.frameworkEyebrow","governance.frameworkIntro","governance.generalAssemblyDesc","governance.conflictDesc","governance.boardDesc","governance.auditDesc","governance.secretariatDesc","governance.inclusiveTitle","governance.inclusiveDesc","governance.contactDesc"]);
                         } else if (target === 'leadership') {
                           handleSectionSave(['leadership.mandatePeriod']);
                         }
@@ -3176,11 +3176,11 @@ export default function DashboardPage() {
                           ['governance.representationDesc', 'Representation description'],
                           ['governance.frameworkEyebrow', 'Structure label'],
                           ['governance.frameworkIntro', 'Structure introduction'],
-                          ['governance.generalAssemblyDesc', 'General Assembly description'],
-                          ['governance.boardDesc', 'Board description'],
-                          ['governance.secretariatDesc', 'Secretariat description'],
-                          ['governance.technicalDesc', 'Technical Commissions description'],
-                          ['governance.districtDesc', 'District Committees description'],
+                          ['governance.generalAssemblyDesc', 'Level 01 — General Assembly description'],
+                          ['governance.conflictDesc', 'Level 02 — Conflict Resolution Committee description'],
+                          ['governance.boardDesc', 'Level 02 — Executive Committee description'],
+                          ['governance.auditDesc', 'Level 02 — Audit Committee description'],
+                          ['governance.secretariatDesc', 'Level 03 — Executive Secretary description'],
                           ['governance.inclusiveTitle', 'Inclusive leadership title'],
                           ['governance.inclusiveDesc', 'Inclusive leadership description'],
                           ['governance.contactDesc', 'Contact callout description'],
