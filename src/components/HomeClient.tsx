@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import InstagramEmbed from '@/components/InstagramEmbed';
 import { useTranslation } from '@/context/LanguageContext';
@@ -65,10 +65,6 @@ export default function HomeClient({ initialData }: HomeClientProps) {
     });
 
   const bulletinAnnouncements = publishedAnnouncements.slice(0, 5);
-  const [activeBulletinIndex, setActiveBulletinIndex] = useState(0);
-  const activeBulletin = bulletinAnnouncements.length > 0
-    ? bulletinAnnouncements[activeBulletinIndex % bulletinAnnouncements.length]
-    : null;
 
   // Exactly latest 2 news
   const displayNews = publishedNews.slice(0, 2);
@@ -137,39 +133,38 @@ export default function HomeClient({ initialData }: HomeClientProps) {
       {/* -----------------------------------------------------------
           1. LIVE INSTITUTIONAL BULLETIN TICKER (FROM DATABASE)
       ----------------------------------------------------------- */}
-      {activeBulletin && (
+      {bulletinAnnouncements.length > 0 && (
         <aside className="pro-ngo-bulletin" aria-label="Official Announcement Bulletin">
           <div className="pro-ngo-container">
-            <div className="pro-ngo-bulletin__inner">
-              <div className="pro-ngo-bulletin__label">
-                <span className="pro-ngo-bulletin__pulse" aria-hidden="true" />
-                <span className="pro-ngo-bulletin__badge">
-                  {activeBulletin.category || 'Official Notice'}
-                </span>
-              </div>
-              <div className="pro-ngo-bulletin__marquee">
-                <Link
-                  key={activeBulletin.id}
-                  href={`/announcements/${encodeURIComponent(activeBulletin.slug || activeBulletin.id)}`}
-                  className="pro-ngo-bulletin__track"
-                  onAnimationIteration={() => {
-                    if (bulletinAnnouncements.length > 1) {
-                      setActiveBulletinIndex((prev) => (prev + 1) % bulletinAnnouncements.length);
-                    }
-                  }}
-                >
-                  <span className="pro-ngo-bulletin__title">
-                    {t(activeBulletin.title)}
-                  </span>
-                </Link>
-              </div>
-              <Link
-                href={`/announcements/${encodeURIComponent(activeBulletin.slug || activeBulletin.id)}`}
-                className="pro-ngo-bulletin__link"
+            <div className="pro-ngo-bulletin__marquee">
+              <div
+                className="pro-ngo-bulletin__track"
+                style={
+                  bulletinAnnouncements.length > 1
+                    ? { animationDuration: `${bulletinAnnouncements.length * 14}s` }
+                    : undefined
+                }
               >
-                <span>{t('phrase.Read Official Notice')}</span>
-                <i className="fas fa-arrow-right small" aria-hidden="true" />
-              </Link>
+                {bulletinAnnouncements.map((ann) => (
+                  <Link
+                    key={ann.id}
+                    href={`/announcements/${encodeURIComponent(ann.slug || ann.id)}`}
+                    className="pro-ngo-bulletin__item"
+                  >
+                    <span className="pro-ngo-bulletin__pulse" aria-hidden="true" />
+                    <span className="pro-ngo-bulletin__badge">
+                      {ann.category || 'Official Notice'}
+                    </span>
+                    <span className="pro-ngo-bulletin__title">
+                      {t(ann.title)}
+                    </span>
+                    <span className="pro-ngo-bulletin__link">
+                      <span>{t('phrase.Read Official Notice')}</span>
+                      <i className="fas fa-arrow-right small" aria-hidden="true" />
+                    </span>
+                  </Link>
+                ))}
+              </div>
             </div>
           </div>
         </aside>
