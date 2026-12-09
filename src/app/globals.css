@@ -2991,7 +2991,7 @@ body.accessibility-center-text {
 }
 
 .pro-ngo-bulletin__marquee {
-  flex: 1 1 auto;
+  flex: 1 1 0%;
   min-width: 0;
   overflow: hidden;
   -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 20px, #000 calc(100% - 20px), transparent 100%);
@@ -3003,7 +3003,7 @@ body.accessibility-center-text {
   white-space: nowrap;
   padding-left: 100%;
   text-decoration: none;
-  animation: proBulletinSlide 18s linear infinite;
+  animation: proBulletinSlide 16s linear -4s infinite;
   will-change: transform;
 }
 
@@ -3085,18 +3085,6 @@ body.accessibility-center-text {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .pro-ngo-bulletin__track {
-    animation: none;
-    padding-left: 0;
-    white-space: normal;
-  }
-
-  .pro-ngo-bulletin__marquee {
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-}
 
 /* ── Hero Section (Bright, Prestigious, High-Authority Light NGO Layout) ── */
 .pro-ngo-hero {
