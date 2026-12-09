@@ -19,6 +19,8 @@ export const DEFAULT_SITE_CONTENT: Record<string, string> = {
   'impact.eyebrow': 'Impact Snapshot',
   'impact.title': 'Building Pathways for Inclusive Excellence',
   'impact.desc': 'From grassroots participation to elite competition, NPC Rwanda connects athletes, coaches, and communities to grow para-sport opportunities nationwide.',
+  'stats.sportTeams': '',
+  'stats.registeredAthletes': '',
   'about.previewImage': '',
   'about.eyebrow': 'Who We Are',
   'about.previewTitle': 'Driving Inclusion Through Sport',

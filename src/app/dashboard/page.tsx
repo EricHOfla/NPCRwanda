@@ -570,8 +570,7 @@ export default function DashboardPage() {
   } = useData();
 
   // Preview metrics mirror the same live, admin-managed records used by the public homepage.
-  const previewDistrictsCount = new Set(dpscoContacts.filter(item => item.active).map(item => item.district.trim().toLowerCase()).filter(Boolean)).size;
-  const previewAthletesCount = athletes.filter(item => item.status === 'Active').length;
+  const previewOrganisationsCount = npcAssociations.filter(item => item.active).length;
   const previewDisciplinesCount = sports.length;
   const previewClubsCount = npcClubs.filter(item => item.active).length;
 
@@ -1880,6 +1879,58 @@ export default function DashboardPage() {
 
   const [pageSaving, setPageSaving] = useState(false);
 
+  const HOME_PAGE_CONTENT_KEYS = [
+    'hero.kicker',
+    'hero.title1',
+    'hero.title2',
+    'hero.lead',
+    'hero.image',
+    'hero.showcaseBadge',
+    'hero.showcaseTitle',
+    'hero.showcaseDesc',
+    'hero.stat1.title',
+    'hero.stat1.desc',
+    'hero.stat2.title',
+    'hero.stat2.desc',
+    'hero.stat3.title',
+    'hero.stat3.desc',
+    'hero.stat4.title',
+    'hero.stat4.desc',
+    'stats.sportTeams',
+    'stats.registeredAthletes',
+    'impact.eyebrow',
+    'impact.title',
+    'impact.desc',
+    'about.eyebrow',
+    'about.previewTitle',
+    'about.previewText',
+    'about.previewImage',
+    'about.bullet1',
+    'about.bullet2',
+    'about.bullet3',
+    'cta.title',
+    'cta.desc',
+    'media.youtubeUrl',
+    'media.videoTitle',
+    'media.videoDesc',
+    'media.instagramTitle',
+    'media.instagramSubtitle',
+    'media.instagramDesc',
+    'media.instagramPostUrl',
+    'media.twitterEmbedUrl',
+    'community.eyebrow',
+    'community.title',
+    'community.desc',
+    'community.dpsco.title',
+    'community.dpsco.desc',
+    'community.associations.title',
+    'community.associations.desc',
+    'community.volunteer.title',
+    'community.volunteer.desc',
+    'community.partners.title',
+    'community.partners.desc',
+  ];
+
   const handleSectionSave = async (keys: string[]) => {
     setPageSaving(true);
     try {
@@ -2632,7 +2683,7 @@ export default function DashboardPage() {
                       onClick={() => {
                         const target = activeEditPage || 'home';
                         if (target === 'home') {
-                          handleSectionSave(['hero.kicker', 'hero.title1', 'hero.title2', 'hero.lead', 'hero.image', 'hero.showcaseBadge', 'hero.showcaseTitle', 'hero.showcaseDesc', 'hero.stat1.title', 'hero.stat1.desc', 'hero.stat2.title', 'hero.stat2.desc', 'hero.stat3.title', 'hero.stat3.desc', 'hero.stat4.title', 'hero.stat4.desc', 'about.eyebrow', 'about.previewTitle', 'about.previewText', 'about.previewImage', 'about.bullet1', 'about.bullet2', 'about.bullet3', 'cta.title', 'cta.desc', 'media.youtubeUrl', 'media.videoTitle', 'media.videoDesc', 'media.instagramTitle', 'media.instagramSubtitle', 'media.instagramDesc', 'media.instagramUrl', 'media.twitterEmbedUrl', 'community.eyebrow', 'community.title', 'community.desc', 'community.dpsco.title', 'community.dpsco.desc', 'community.associations.title', 'community.associations.desc', 'community.volunteer.title', 'community.volunteer.desc', 'community.partners.title', 'community.partners.desc']);
+                          handleSectionSave(HOME_PAGE_CONTENT_KEYS);
                         } else if (target === 'about') {
                           handleSectionSave(['about.pageTitle', 'about.pageIntro', 'about.milestones', 'about.affiliations', 'about.eyebrow', 'about.previewTitle', 'about.previewText', 'about.previewImage', 'about.bullet1', 'about.bullet2', 'about.bullet3', 'about.heroImage', 'about.historyImage', 'about.historyParagraph1', 'about.historyParagraph2', 'about.vision', 'about.mission', 'about.value.phrase.Courage', 'about.value.phrase.Determination', 'about.value.phrase.Equality', 'about.value.phrase.Inspiration', 'about.value.phrase.Empowerment', 'about.value.phrase.Intersectionality', 'about.objective.phrase.Athlete Excellence', 'about.objective.phrase.Grassroots Development', 'about.objective.phrase.Safeguarding & Governance', 'about.objective.phrase.Partnership Growth', 'about.objective.outcome.Athlete Excellence', 'about.objective.outcome.Grassroots Development', 'about.objective.outcome.Safeguarding & Governance', 'about.objective.outcome.Partnership Growth']);
                         } else if (target === 'npc-background') {
@@ -2681,21 +2732,25 @@ export default function DashboardPage() {
                       {/* Stats Strip Mockup */}
                       <div className="bg-primary text-white p-3 text-center">
                         <div className="row g-2 justify-content-center">
-                          <div className="col-3">
-                            <h4 className="fw-bold mb-0">{previewDistrictsCount}</h4>
-                            <span className="xsmall text-light">Districts</span>
+                          <div className="col">
+                            <h4 className="fw-bold mb-0">{previewOrganisationsCount}</h4>
+                            <span className="xsmall text-light">National Sport Organisations</span>
                           </div>
-                          <div className="col-3 border-start">
+                          <div className="col border-start">
                             <h4 className="fw-bold mb-0">{previewDisciplinesCount}</h4>
-                            <span className="xsmall text-light">Disciplines</span>
+                            <span className="xsmall text-light">Sport Disciplines</span>
                           </div>
-                          <div className="col-3 border-start">
-                            <h4 className="fw-bold mb-0">{previewAthletesCount}</h4>
-                            <span className="xsmall text-light">Active Athletes</span>
-                          </div>
-                          <div className="col-3 border-start">
+                          <div className="col border-start">
                             <h4 className="fw-bold mb-0">{previewClubsCount}</h4>
-                            <span className="xsmall text-light">Member Clubs</span>
+                            <span className="xsmall text-light">Sport Clubs</span>
+                          </div>
+                          <div className="col border-start">
+                            <h4 className="fw-bold mb-0">{siteForm['stats.sportTeams']?.trim() || '—'}</h4>
+                            <span className="xsmall text-light">Sport Teams</span>
+                          </div>
+                          <div className="col border-start">
+                            <h4 className="fw-bold mb-0">{siteForm['stats.registeredAthletes']?.trim() || '—'}</h4>
+                            <span className="xsmall text-light">Registered Athletes</span>
                           </div>
                         </div>
                       </div>
@@ -3297,6 +3352,62 @@ export default function DashboardPage() {
                         </div>
                       </div>
 
+                      {/* Home Page KPI Numbers */}
+                      <div className="custom-card p-4 mb-4">
+                        <h4 className="h6 fw-bold mb-2 border-bottom pb-2 text-primary">
+                          <i className="fas fa-hashtag me-2" />Home Page KPI Numbers (Displayed on Homepage)
+                        </h4>
+                        <p className="small text-muted mb-3">
+                          National Sport Organisations, Sport Disciplines, and Sport Clubs are calculated automatically from live database records. Enter the numbers to display on the homepage for <strong>Sport Teams</strong> and <strong>Registered Athletes</strong>.
+                        </p>
+                        <div className="row g-3 mb-3">
+                          <div className="col-md-4">
+                            <div className="p-2 px-3 border rounded bg-light d-flex justify-content-between align-items-center">
+                              <span className="small fw-semibold text-dark">National Sport Organisations</span>
+                              <span className="badge bg-primary">{previewOrganisationsCount} (Live DB)</span>
+                            </div>
+                          </div>
+                          <div className="col-md-4">
+                            <div className="p-2 px-3 border rounded bg-light d-flex justify-content-between align-items-center">
+                              <span className="small fw-semibold text-dark">Sport Disciplines</span>
+                              <span className="badge bg-primary">{previewDisciplinesCount} (Live DB)</span>
+                            </div>
+                          </div>
+                          <div className="col-md-4">
+                            <div className="p-2 px-3 border rounded bg-light d-flex justify-content-between align-items-center">
+                              <span className="small fw-semibold text-dark">Sport Clubs</span>
+                              <span className="badge bg-primary">{previewClubsCount} (Live DB)</span>
+                            </div>
+                          </div>
+                        </div>
+                        <div className="row g-3">
+                          <div className="col-md-6">
+                            <label className="form-label small fw-bold">Sport Teams (Number to Display)</label>
+                            <input
+                              type="text"
+                              inputMode="numeric"
+                              className="form-control"
+                              placeholder="e.g. 24"
+                              value={siteForm['stats.sportTeams'] || ''}
+                              onChange={e => setSiteForm({ ...siteForm, 'stats.sportTeams': e.target.value })}
+                            />
+                            <div className="form-text">Displayed on the Home Page under &ldquo;Sport Teams&rdquo;. Leave blank or 0 to hide.</div>
+                          </div>
+                          <div className="col-md-6">
+                            <label className="form-label small fw-bold">Registered Athletes (Number to Display)</label>
+                            <input
+                              type="text"
+                              inputMode="numeric"
+                              className="form-control"
+                              placeholder="e.g. 350"
+                              value={siteForm['stats.registeredAthletes'] || ''}
+                              onChange={e => setSiteForm({ ...siteForm, 'stats.registeredAthletes': e.target.value })}
+                            />
+                            <div className="form-text">Displayed on the Home Page under &ldquo;Registered Athletes&rdquo;. Leave blank or 0 to hide.</div>
+                          </div>
+                        </div>
+                      </div>
+
                       {/* Impact Snapshot Section */}
                       <div className="custom-card p-4 mb-4">
                         <h4 className="h6 fw-bold mb-3 border-bottom pb-2 text-primary"><i className="fas fa-chart-line me-2" />Impact Snapshot Section</h4>
@@ -3434,12 +3545,12 @@ export default function DashboardPage() {
                       <div className="d-flex flex-wrap justify-content-between align-items-center mt-4 p-3 bg-white border rounded shadow-sm gap-2">
                         <div>
                           <span className="fw-bold text-dark d-block">Save Home Page Changes</span>
-                          <span className="small text-muted">Hero content, impact text, about preview, YouTube, and Instagram details update live. Public impact counts are calculated from current records.</span>
+                          <span className="small text-muted">Hero content, homepage KPI numbers, impact text, about preview, YouTube, and Instagram details update live. Organisations, disciplines, and clubs are calculated from current records.</span>
                         </div>
                         <button 
                           type="button" 
                           disabled={pageSaving || !canUpdateContent}
-                          onClick={() => handleSectionSave(['hero.kicker', 'hero.title1', 'hero.title2', 'hero.lead', 'hero.image', 'hero.showcaseBadge', 'hero.showcaseTitle', 'hero.showcaseDesc', 'hero.stat1.title', 'hero.stat1.desc', 'hero.stat2.title', 'hero.stat2.desc', 'hero.stat3.title', 'hero.stat3.desc', 'hero.stat4.title', 'hero.stat4.desc', 'about.eyebrow', 'about.previewTitle', 'about.previewText', 'about.previewImage', 'about.bullet1', 'about.bullet2', 'about.bullet3', 'cta.title', 'cta.desc', 'media.youtubeUrl', 'media.videoTitle', 'media.videoDesc', 'media.instagramTitle', 'media.instagramSubtitle', 'media.instagramDesc', 'media.instagramPostUrl', 'media.twitterEmbedUrl'])}
+                          onClick={() => handleSectionSave(HOME_PAGE_CONTENT_KEYS)}
                           className="btn btn-primary fw-bold px-4 py-2"
                         >
                           <i className={`fas ${pageSaving ? 'fa-spinner fa-spin' : 'fa-save'} me-2`} /> {pageSaving ? 'Saving...' : 'Save Home Page Content'}

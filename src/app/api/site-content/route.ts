@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server';
+import { revalidatePath } from 'next/cache';
 import { z } from 'zod';
 import { prisma } from '@/lib/prisma';
 
@@ -6,7 +7,7 @@ export const dynamic = 'force-dynamic';
 
 const siteContentSchema = z.object({
   key: z.string().min(1, 'Key is required'),
-  value: z.string().min(1, 'Value is required'),
+  value: z.string(),
   type: z.string().default('text'),
 });
 
@@ -38,6 +39,8 @@ export async function POST(request: Request) {
       update: { value, type },
       create: { key, value, type },
     });
+
+    revalidatePath('/');
 
     return NextResponse.json(content);
   } catch (error) {

@@ -21,6 +21,7 @@ export default function HomeClient({ initialData }: HomeClientProps) {
     sports: liveSports,
     partners: livePartners,
     siteContent: liveSiteContent,
+    siteContentList: liveSiteContentList,
     governanceDocs,
     governancePolicies,
     npcClubs: liveNpcClubs,
@@ -40,10 +41,10 @@ export default function HomeClient({ initialData }: HomeClientProps) {
   const dpscoContacts = liveDpscoContacts.length > 0 ? liveDpscoContacts : (initialData?.dpscoContacts ?? []);
   const socialLinks = liveSocialLinks.length > 0 ? liveSocialLinks : (initialData?.socialLinks ?? []);
 
-  // For siteContent: merge SSR data as base, then override with live data
-  const siteContent = Object.keys(liveSiteContent).length > 0
+  // Merge SSR data over defaults until the live bundle has loaded
+  const siteContent = liveSiteContentList.length > 0
     ? liveSiteContent
-    : (initialData?.siteContentMap ?? {});
+    : { ...liveSiteContent, ...(initialData?.siteContentMap ?? {}) };
 
   // Helper to fetch database-backed site text or fallback
   const getSiteText = (key: string, fallback: string) => siteContent[key] || fallback;
@@ -103,7 +104,8 @@ export default function HomeClient({ initialData }: HomeClientProps) {
     { id: '4', platform: 'facebook', url: 'https://facebook.com/npcrwanda', icon: 'fa-facebook-f', active: true, order: 4 },
   ];
 
-  // Public impact counters are derived from current managed records, never manually entered or seeded figures.
+  // Organisations, Disciplines, Clubs, and Districts come from live managed DB records.
+  // Sport Teams and Registered Athletes are configured via Admin -> Pages CMS -> Home Page.
   const activeDistricts = new Set(
     dpscoContacts
       .filter(contact => contact.active && typeof contact.district === 'string')
@@ -116,8 +118,13 @@ export default function HomeClient({ initialData }: HomeClientProps) {
   const disciplinesCount = String(sports.length);
   const clubsCount = String(npcClubs.filter(club => club.active).length);
   const organisationsCount = String(npcAssociations.filter(assoc => assoc.active).length);
+  const sportTeamsCount = (siteContent['stats.sportTeams'] || '').trim();
+  const registeredAthletesCount = (siteContent['stats.registeredAthletes'] || '').trim();
+  const pillarAthletesCount = registeredAthletesCount || athletesCount;
   const hasMetricValue = (value: string) => value.trim() !== '' && !/^0+(?:\.0+)?\+?$/.test(value.trim());
-  const hasAthletesCount = hasMetricValue(athletesCount);
+  const hasAthletesCount = hasMetricValue(pillarAthletesCount);
+  const hasRegisteredAthletesCount = hasMetricValue(registeredAthletesCount);
+  const hasSportTeamsCount = hasMetricValue(sportTeamsCount);
   const hasDisciplinesCount = hasMetricValue(disciplinesCount);
   const hasClubsCount = hasMetricValue(clubsCount);
   const hasOrganisationsCount = hasMetricValue(organisationsCount);
@@ -225,17 +232,17 @@ export default function HomeClient({ initialData }: HomeClientProps) {
                 )}
               
 
-                {hasDistrictCount && (
+                {hasSportTeamsCount && (
                   <div className="pro-ngo-hero__kpi-card">
-                    <div className="pro-ngo-hero__kpi-num">{districtsCount}</div>
+                    <div className="pro-ngo-hero__kpi-num">{sportTeamsCount}</div>
                     <div className="pro-ngo-hero__kpi-label">
                       {t('phrase.Sport Teams')}
-                      </div>
+                    </div>
                   </div>
                 )}
-                {hasAthletesCount && (
+                {hasRegisteredAthletesCount && (
                   <div className="pro-ngo-hero__kpi-card">
-                    <div className="pro-ngo-hero__kpi-num">{athletesCount}</div>
+                    <div className="pro-ngo-hero__kpi-num">{registeredAthletesCount}</div>
                     <div className="pro-ngo-hero__kpi-label">{t('phrase.Registered Athletes')}</div>
                   </div>
                 )}
@@ -416,7 +423,7 @@ export default function HomeClient({ initialData }: HomeClientProps) {
               <div className="pro-ngo-bento-card__footer">
                 {hasAthletesCount && (
                   <span className="pro-ngo-bento-card__metric">
-                    <i className="fas fa-medal" aria-hidden="true" /> {athletesCount} {t('phrase.Athletes')}
+                    <i className="fas fa-medal" aria-hidden="true" /> {pillarAthletesCount} {t('phrase.Athletes')}
                   </span>
                 )}
                 <Link href="/sports" className="pro-ngo-bento-card__link">
