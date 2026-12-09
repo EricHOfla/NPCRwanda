@@ -2976,34 +2976,40 @@ body.accessibility-center-text {
   z-index: 10;
 }
 
+.pro-ngo-bulletin__inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.pro-ngo-bulletin__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
 .pro-ngo-bulletin__marquee {
-  width: 100%;
+  flex: 1 1 0%;
+  min-width: 0;
   overflow: hidden;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 24px, #000 calc(100% - 24px), transparent 100%);
-  mask-image: linear-gradient(to right, transparent 0%, #000 24px, #000 calc(100% - 24px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 20px, #000 calc(100% - 20px), transparent 100%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 20px, #000 calc(100% - 20px), transparent 100%);
 }
 
 .pro-ngo-bulletin__track {
-  display: inline-flex;
-  align-items: center;
-  gap: 56px;
+  display: inline-block;
   white-space: nowrap;
   padding-left: 100%;
-  animation: proBulletinSlide 18s linear -4s infinite;
+  text-decoration: none;
+  animation: proBulletinSlide 16s linear -4s infinite;
   will-change: transform;
 }
 
 .pro-ngo-bulletin:hover .pro-ngo-bulletin__track,
 .pro-ngo-bulletin:focus-within .pro-ngo-bulletin__track {
   animation-play-state: paused;
-}
-
-.pro-ngo-bulletin__item {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  text-decoration: none;
-  flex-shrink: 0;
 }
 
 @keyframes proBulletinSlide {
@@ -3048,7 +3054,7 @@ body.accessibility-center-text {
   font-weight: 600;
 }
 
-.pro-ngo-bulletin__item:hover .pro-ngo-bulletin__title {
+.pro-ngo-bulletin__track:hover .pro-ngo-bulletin__title {
   color: #FCD34D;
 }
 
@@ -3060,13 +3066,25 @@ body.accessibility-center-text {
   align-items: center;
   gap: 6px;
   flex-shrink: 0;
-  margin-left: 6px;
   transition: color 0.2s;
 }
 
-.pro-ngo-bulletin__item:hover .pro-ngo-bulletin__link {
+.pro-ngo-bulletin__link:hover {
   color: #FFFFFF;
 }
+
+@media (max-width: 767.98px) {
+  .pro-ngo-bulletin__inner {
+    flex-wrap: wrap;
+    row-gap: 8px;
+  }
+
+  .pro-ngo-bulletin__marquee {
+    order: 3;
+    flex: 1 0 100%;
+  }
+}
+
 
 /* ── Hero Section (Bright, Prestigious, High-Authority Light NGO Layout) ── */
 .pro-ngo-hero {
