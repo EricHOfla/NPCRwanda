@@ -59,43 +59,65 @@ export default function GovernancePage() {
 
   return (
     <main id="main-content" style={{ background: '#F7F9FC', minHeight: '100vh' }}>
-      <header
-        className="page-header"
-        style={{
-          background: 'linear-gradient(135deg, #082B55 0%, #0B477B 58%, #087B78 100%)',
-          color: '#fff',
-          padding: '64px 0 76px',
-          borderBottom: '4px solid #F2B632',
-        }}
-      >
+      <header className="page-header">
         <div className="container">
-          <nav aria-label="breadcrumb" className="mb-4">
+          <nav aria-label="breadcrumb" className="mb-3">
             <ol className="breadcrumb mb-0">
               <li className="breadcrumb-item">
-                <Link href="/" className="text-white text-decoration-none">{t('nav.home') || 'Home'}</Link>
+                <Link href="/">{t('nav.home') || 'Home'}</Link>
               </li>
-              <li className="breadcrumb-item active text-white" aria-current="page">
+              <li className="breadcrumb-item active" aria-current="page">
                 {t('phrase.Governance') || 'Governance'}
               </li>
             </ol>
           </nav>
           <div className="row align-items-center g-4">
             <div className="col-lg-8">
-              <span className="d-inline-flex align-items-center gap-2 rounded-pill px-3 py-2 mb-3" style={{ background: 'rgba(255,255,255,.12)', border: '1px solid rgba(255,255,255,.25)', fontSize: '.78rem', fontWeight: 700, letterSpacing: '.08em', textTransform: 'uppercase' }}>
-                <i className="fas fa-landmark" /> {content('pageEyebrow', 'Governance & institutional leadership')}
-              </span>
-              <h1 className="display-5 fw-bold mb-3 text-white">{t('phrase.Governance & Transparency') || 'Governance & Transparency'}</h1>
-              <p className="lead mb-0" style={{ maxWidth: '760px', color: 'rgba(255,255,255,.86)', lineHeight: 1.7 }}>
+              <div className="mb-3">
+                <span
+                  className="d-inline-flex align-items-center gap-2 rounded-pill px-3 py-2"
+                  style={{
+                    background: '#FFFFFF',
+                    color: '#082B55',
+                    border: '1px solid #BFDBFE',
+                    boxShadow: '0 2px 8px rgba(15, 35, 65, 0.06)',
+                    fontSize: '.76rem',
+                    fontWeight: 800,
+                    letterSpacing: '.08em',
+                    textTransform: 'uppercase',
+                  }}
+                >
+                  <i className="fas fa-landmark text-primary" aria-hidden="true" />
+                  <span>{content('pageEyebrow', 'Governance & institutional leadership')}</span>
+                </span>
+              </div>
+              <h1 className="page-title mb-3">{t('phrase.Governance & Transparency') || 'Governance & Transparency'}</h1>
+              <p className="page-subtitle" style={{ maxWidth: '720px' }}>
                 {content('pageIntro', 'NPC Rwanda is committed to responsible leadership, clear accountability, and inclusive decision-making in the development of Paralympic sport.')}
               </p>
             </div>
             <div className="col-lg-4">
-              <div className="rounded-4 p-4" style={{ background: 'rgba(255,255,255,.1)', border: '1px solid rgba(255,255,255,.2)' }}>
+              <div
+                className="rounded-4 p-4"
+                style={{
+                  background: '#FFFFFF',
+                  border: '1px solid #CBD5E1',
+                  borderTop: '4px solid #0B5793',
+                  boxShadow: '0 10px 26px rgba(15, 35, 65, 0.08)',
+                }}
+              >
                 <div className="d-flex align-items-center gap-3 mb-2">
-                  <i className="fas fa-shield-halved fa-2x text-warning" />
-                  <div className="fw-bold text-white">Good governance</div>
+                  <span
+                    className="d-inline-flex align-items-center justify-content-center rounded-3 flex-shrink-0"
+                    style={{ width: 42, height: 42, background: '#FEF3C7', color: '#B45309' }}
+                  >
+                    <i className="fas fa-shield-halved fa-lg" aria-hidden="true" />
+                  </span>
+                  <div className="fw-bold" style={{ color: '#0F172A', fontSize: '1.05rem' }}>
+                    Good governance
+                  </div>
                 </div>
-                <p className="small mb-0" style={{ color: 'rgba(255,255,255,.82)' }}>
+                <p className="small mb-0" style={{ color: '#475569', lineHeight: 1.65 }}>
                   Strong institutions help protect the interests of athletes, members, partners, and the wider community.
                 </p>
               </div>
